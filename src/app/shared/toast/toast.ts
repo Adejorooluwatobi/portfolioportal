@@ -83,25 +83,24 @@ import { ToastService, ToastItem } from '../../services/toast.service';
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(14px);
-      color: #fff;
-      border: 1px solid;
-      animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      transition: all 0.2s ease;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .toast-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      transform: translateY(-1px);
     }
 
     .toast-content {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       flex: 1;
       min-width: 0;
     }
@@ -109,7 +108,7 @@ import { ToastService, ToastItem } from '../../services/toast.service';
     .toast-icon {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -123,23 +122,27 @@ import { ToastService, ToastItem } from '../../services/toast.service';
     }
 
     .toast-title {
-      font-size: 13.5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
       line-height: 1.3;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .toast-message {
       font-size: 12.5px;
       line-height: 1.45;
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--text2);
       word-break: break-word;
     }
 
     .toast-dismiss {
       background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid transparent;
+      color: var(--muted);
       padding: 4px;
       border-radius: 6px;
       cursor: pointer;
@@ -148,53 +151,41 @@ import { ToastService, ToastItem } from '../../services/toast.service';
       justify-content: center;
       transition: all 0.15s ease;
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
     .toast-dismiss:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
+      background: var(--surface2);
+      border-color: var(--border);
+      color: var(--text);
     }
 
-    /* Type-specific colors */
-    .toast-success {
-      background: rgba(6, 78, 59, 0.95);
-      border-color: rgba(16, 185, 129, 0.6);
-    }
+    /* Type-specific semantic left accents & icons */
+    .toast-success { border-left: 3px solid var(--accent); }
     .toast-icon-success {
-      background: rgba(16, 185, 129, 0.25);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
 
-    .toast-error {
-      background: rgba(127, 29, 29, 0.95);
-      border-color: rgba(239, 68, 68, 0.6);
-    }
+    .toast-error { border-left: 3px solid var(--danger); }
     .toast-icon-error {
-      background: rgba(239, 68, 68, 0.25);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
     }
 
-    .toast-warn {
-      background: rgba(120, 53, 15, 0.95);
-      border-color: rgba(245, 158, 11, 0.6);
-    }
+    .toast-warn { border-left: 3px solid var(--warn); }
     .toast-icon-warn {
-      background: rgba(245, 158, 11, 0.25);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
     }
 
-    .toast-info {
-      background: rgba(30, 58, 138, 0.95);
-      border-color: rgba(59, 130, 246, 0.6);
-    }
+    .toast-info { border-left: 3px solid var(--accent2); }
     .toast-icon-info {
-      background: rgba(59, 130, 246, 0.25);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.4);
+      background: var(--accent2-soft);
+      color: var(--accent2);
+      border: 1px solid var(--accent2-border);
     }
 
     @keyframes slideInRight {

@@ -16,34 +16,29 @@
   </div>
 
   <div class="hdr-right">
-    <!-- Light / Dark Mode Toggle Button -->
-    <button 
-      class="theme-toggle-btn" 
-      (click)="toggleTheme()" 
-      [title]="themeService.currentTheme() === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
-      <!-- Sun icon (shown in dark mode) -->
-      <svg *ngIf="themeService.currentTheme() === 'dark'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="5"/>
-        <line x1="12" y1="1" x2="12" y2="3"/>
-        <line x1="12" y1="21" x2="12" y2="23"/>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-        <line x1="1" y1="12" x2="3" y2="12"/>
-        <line x1="21" y1="12" x2="23" y2="12"/>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-      </svg>
-      <!-- Moon icon (shown in light mode) -->
-      <svg *ngIf="themeService.currentTheme() === 'light'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
+    <!-- Segmented Light / Dark Mode Toggle (Mirrors Public Portfolio) -->
+    <button
+      type="button"
+      class="theme-seg-toggle"
+      (click)="toggleTheme()"
+      [title]="themeService.currentTheme() === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+      [attr.aria-label]="themeService.currentTheme() === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+      <span class="theme-seg-opt" [class.active]="themeService.currentTheme() === 'light'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </span>
+      <span class="theme-seg-opt" [class.active]="themeService.currentTheme() === 'dark'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </span>
     </button>
 
-    <a href="http://127.0.0.1:5500/portfolio-main/index.html" target="_blank" rel="noopener noreferrer" class="live-link-btn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-      </svg>
+    <a href="https://adejorooluwatobi.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="live-link-btn">
       <span>Live Portfolio</span>
+      <span aria-hidden="true" style="font-size: 12px; line-height: 1;">↗</span>
     </a>
 
     <div style="position: relative;" *ngIf="authService.currentUser$ | async as user">

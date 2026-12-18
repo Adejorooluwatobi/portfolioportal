@@ -1,32 +1,22 @@
 <div class="inquiries-container" style="max-width: 100%; width: 100%; box-sizing: border-box; color: var(--text);">
   
   <!-- Header -->
-  <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+  <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
     <div>
-      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
-        <span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 9px; color: var(--accent);">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-        </span>
-        <h1 style="font-size: 22px; font-weight: 700; color: var(--text); margin: 0; letter-spacing: -0.02em;">Contact Inquiries</h1>
-        <span *ngIf="stats && stats.unreadCount > 0" style="background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">
-          {{ stats.unreadCount }} New
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap;">
+        <h1 style="font-size: 22px; font-weight: 700; color: var(--text); margin: 0; letter-spacing: -0.025em;">Contact Inquiries</h1>
+        <span *ngIf="stats && stats.unreadCount > 0" class="status-pill-warn">
+          <span class="stat-dot"></span>
+          <span>{{ stats.unreadCount }} New</span>
         </span>
       </div>
-      <p style="font-size: 13.5px; color: var(--muted); margin: 0;">Review incoming messages, consult client requests, and follow up directly from your portfolio inbox.</p>
+      <p style="font-size: 13px; color: var(--muted); margin: 0;">Review incoming messages, client requests, and follow up directly from your portfolio inbox.</p>
     </div>
 
-    <!-- Actions -->
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <button 
-        (click)="loadData()" 
-        [disabled]="isLoading"
-        style="display: inline-flex; align-items: center; gap: 8px; background: var(--surface2); border: 1px solid var(--border); color: var(--text2); font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
-        <svg [class.animate-spin]="isLoading" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="23 4 23 10 17 10"/>
-          <polyline points="1 20 1 14 7 14"/>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button (click)="loadData()" [disabled]="isLoading" class="btn-secondary">
+        <svg [class.animate-spin]="isLoading" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
           <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
         </svg>
         <span>Refresh</span>
@@ -34,104 +24,62 @@
     </div>
   </div>
 
-  <!-- Stats Grid (Fluid auto-fit) -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; margin-bottom: 24px;">
-    <!-- Stat 1: Total -->
-    <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow);">
-      <div>
-        <div style="font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Total Inquiries</div>
-        <div style="font-size: 24px; font-weight: 700; color: var(--text);">{{ stats?.totalCount ?? 0 }}</div>
+  <!-- 4-Column Machined KPI Bento Strip -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Total Inquiries</span>
+        <span class="stat-idx">01</span>
       </div>
-      <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent);">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
-      </div>
+      <div class="stat-val">{{ stats?.totalCount ?? 0 }}</div>
+      <div class="stat-change up"><span class="stat-dot"></span><span>All Time</span></div>
     </div>
 
-    <!-- Stat 2: Unread -->
-    <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow);">
-      <div>
-        <div style="font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Unread Messages</div>
-        <div style="font-size: 24px; font-weight: 700; color: var(--accent3);">{{ stats?.unreadCount ?? 0 }}</div>
+    <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Unread Messages</span>
+        <span class="stat-idx">02</span>
       </div>
-      <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent3);">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="8" x2="12" y2="12"/>
-          <line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-      </div>
+      <div class="stat-val">{{ stats?.unreadCount ?? 0 }}</div>
+      <div class="stat-change warn"><span class="stat-dot"></span><span>Needs Attention</span></div>
     </div>
 
-    <!-- Stat 3: Today -->
-    <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow);">
-      <div>
-        <div style="font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Received Today</div>
-        <div style="font-size: 24px; font-weight: 700; color: var(--success);">{{ stats?.todayCount ?? 0 }}</div>
+    <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Received Today</span>
+        <span class="stat-idx">03</span>
       </div>
-      <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.25); display: flex; align-items: center; justify-content: center; color: var(--success);">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-      </div>
+      <div class="stat-val">{{ stats?.todayCount ?? 0 }}</div>
+      <div class="stat-change cyan"><span class="stat-dot"></span><span>Last 24h</span></div>
     </div>
 
-    <!-- Stat 4: Archived -->
-    <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow);">
-      <div>
-        <div style="font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Archived</div>
-        <div style="font-size: 24px; font-weight: 700; color: var(--accent2);">{{ stats?.archivedCount ?? 0 }}</div>
+    <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Archived</span>
+        <span class="stat-idx">04</span>
       </div>
-      <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent2);">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="21 8 21 21 3 21 3 8"/>
-          <rect x="1" y="3" width="22" height="5"/>
-          <line x1="10" y1="12" x2="14" y2="12"/>
-        </svg>
-      </div>
+      <div class="stat-val">{{ stats?.archivedCount ?? 0 }}</div>
+      <div class="stat-change"><span class="stat-dot"></span><span>Resolved</span></div>
     </div>
   </div>
 
-  <!-- Filter & Search Toolbar (Responsive Wrap) -->
-  <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow);">
-    
-    <!-- Tab Pills -->
-    <div style="display: flex; align-items: center; background: var(--surface2); padding: 3px; border-radius: 9px; border: 1px solid var(--border); gap: 4px; flex-wrap: wrap;">
-      <button 
-        (click)="setTab('all')" 
-        [style.background]="currentTab === 'all' ? 'var(--accent)' : 'transparent'"
-        [style.color]="currentTab === 'all' ? '#fff' : 'var(--muted)'"
-        style="padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600; border: none; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px;">
+  <!-- Machined Filter & Search Toolbar -->
+  <div class="machined-toolbar" style="flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+    <!-- Monochrome Segmented Inbox Tabs -->
+    <div class="segmented-track" style="flex-wrap: wrap;">
+      <button type="button" (click)="setTab('all')" class="segmented-btn" [class.active]="currentTab === 'all'">
         <span>Active Inbox</span>
-        <span *ngIf="stats" style="font-size: 11px; background: rgba(0,0,0,0.2); padding: 1px 6px; border-radius: 9999px;">
-          {{ (stats.totalCount - stats.archivedCount) }}
-        </span>
+        <span *ngIf="stats" class="font-mono" style="font-size: 10.5px; opacity: 0.75;">({{ stats.totalCount - stats.archivedCount }})</span>
       </button>
 
-      <button 
-        (click)="setTab('unread')" 
-        [style.background]="currentTab === 'unread' ? 'var(--accent)' : 'transparent'"
-        [style.color]="currentTab === 'unread' ? '#fff' : 'var(--muted)'"
-        style="padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600; border: none; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px;">
+      <button type="button" (click)="setTab('unread')" class="segmented-btn" [class.active]="currentTab === 'unread'">
         <span>Unread</span>
-        <span *ngIf="stats && stats.unreadCount > 0" style="font-size: 11px; background: var(--accent3); color: #fff; font-weight: 700; padding: 1px 6px; border-radius: 9999px;">
-          {{ stats.unreadCount }}
-        </span>
+        <span *ngIf="stats && stats.unreadCount > 0" class="font-mono" style="font-size: 10.5px; opacity: 0.85;">({{ stats.unreadCount }})</span>
       </button>
 
-      <button 
-        (click)="setTab('archived')" 
-        [style.background]="currentTab === 'archived' ? 'var(--accent)' : 'transparent'"
-        [style.color]="currentTab === 'archived' ? '#fff' : 'var(--muted)'"
-        style="padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600; border: none; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px;">
+      <button type="button" (click)="setTab('archived')" class="segmented-btn" [class.active]="currentTab === 'archived'">
         <span>Archived</span>
-        <span *ngIf="stats" style="font-size: 11px; background: rgba(0,0,0,0.2); padding: 1px 6px; border-radius: 9999px;">
-          {{ stats.archivedCount }}
-        </span>
+        <span *ngIf="stats" class="font-mono" style="font-size: 10.5px; opacity: 0.75;">({{ stats.archivedCount }})</span>
       </button>
     </div>
 

@@ -1,16 +1,13 @@
 <div class="page-container">
   <!-- Page Header -->
-  <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;">
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
     <div>
-      <h1 style="font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px;">{{ greeting }}</h1>
-      <p style="font-size: 13.5px; color: var(--muted); margin: 0;">Here is an overview of your portfolio metrics and incoming inquiries today.</p>
+      <h1 style="font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.025em; margin-bottom: 3px;">{{ greeting }}</h1>
+      <p style="font-size: 13px; color: var(--muted); margin: 0;">Portfolio CMS overview and live system telemetry.</p>
     </div>
     <div style="display: flex; gap: 10px;">
-      <button 
-        (click)="loadDashboardData()"
-        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 9px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <button (click)="loadDashboardData()" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
         </svg>
         <span>Sync Live Stats</span>
@@ -20,161 +17,155 @@
 
   <!-- Loading Indicator -->
   <div *ngIf="isLoading" style="display: flex; justify-content: center; align-items: center; padding: 80px 0;">
-    <div style="width: 40px; height: 40px; border: 3px solid rgba(59, 130, 246, 0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+    <div style="width: 34px; height: 34px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite;"></div>
   </div>
 
-  <!-- Stats Grid -->
   <div *ngIf="!isLoading">
+    <!-- Row 1: 4-Column Machined KPI Bento Grid -->
     <div class="stat-grid">
-      <!-- Card 1: Projects -->
-      <div class="stat-card">
-        <div class="stat-ico blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
-          </svg>
+      <!-- KPI 01: Projects -->
+      <div class="stat-card" style="cursor: pointer;" (click)="router.navigate(['/projects'])">
+        <div class="stat-head">
+          <span class="stat-lbl">Featured Projects</span>
+          <span class="stat-idx">01</span>
         </div>
         <div class="stat-val">{{ projectsCount }}</div>
-        <div class="stat-lbl">Featured Projects</div>
-        <div class="stat-change up" style="color: var(--success);">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <div class="stat-change up">
+          <span class="stat-dot"></span>
           <span>{{ projectsLabel }}</span>
         </div>
       </div>
 
-      <!-- Card 2: Experience -->
-      <div class="stat-card">
-        <div class="stat-ico purple">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-          </svg>
+      <!-- KPI 02: Experience -->
+      <div class="stat-card" style="cursor: pointer;" (click)="router.navigate(['/resume'])">
+        <div class="stat-head">
+          <span class="stat-lbl">Engineering Tenure</span>
+          <span class="stat-idx">02</span>
         </div>
         <div class="stat-val">{{ experienceTenure }}</div>
-        <div class="stat-lbl">Engineering Tenure</div>
-        <div class="stat-change up" style="color: var(--accent2);">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <div class="stat-change cyan">
+          <span class="stat-dot"></span>
           <span>{{ experienceLabel }}</span>
         </div>
       </div>
 
-      <!-- Card 3: Articles -->
-      <div class="stat-card">
-        <div class="stat-ico cyan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-          </svg>
+      <!-- KPI 03: Articles -->
+      <div class="stat-card" style="cursor: pointer;" (click)="router.navigate(['/articles'])">
+        <div class="stat-head">
+          <span class="stat-lbl">Technical Articles</span>
+          <span class="stat-idx">03</span>
         </div>
         <div class="stat-val">{{ articlesCount }}</div>
-        <div class="stat-lbl">Technical Articles</div>
-        <div class="stat-change up" style="color: var(--accent3);">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <div class="stat-change up">
+          <span class="stat-dot"></span>
           <span>{{ articlesLabel }}</span>
         </div>
       </div>
 
-      <!-- Card 4: Inquiries -->
-      <div class="stat-card">
-        <div class="stat-ico amber">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
-          </svg>
+      <!-- KPI 04: Inquiries -->
+      <div class="stat-card" style="cursor: pointer;" (click)="router.navigate(['/inquiries'])">
+        <div class="stat-head">
+          <span class="stat-lbl">Inquiries Received</span>
+          <span class="stat-idx">04</span>
         </div>
         <div class="stat-val">{{ inquiryStats.totalCount }}</div>
-        <div class="stat-lbl">Inquiries Received</div>
-        <div class="stat-change" [style.color]="inquiryStats.unreadCount > 0 ? 'var(--gold)' : 'var(--muted)'" style="font-size: 12px; font-weight: 600;">
-          <span>{{ inquiryStats.unreadCount }} Unread Message(s)</span>
+        <div class="stat-change" [class.warn]="inquiryStats.unreadCount > 0">
+          <span class="stat-dot"></span>
+          <span>{{ inquiryStats.unreadCount }} Unread</span>
         </div>
       </div>
     </div>
 
-    <!-- Quick Actions Banner -->
-    <div class="card card-pad" style="margin-bottom: 24px;">
-      <div style="margin-bottom: 16px;">
-        <h3 class="card-title">Quick Administration Actions</h3>
-        <p class="card-sub">Frequent shortcuts to manage content and inspect telemetry</p>
+    <!-- Row 2: Flush 6-Column Quick Administration Actions Tile -->
+    <div class="machined-card" style="overflow: hidden; margin-bottom: 18px;">
+      <div style="padding: 13px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <span class="font-mono" style="font-size: 11px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 0.08em;">Quick Administration Actions</span>
+        <span class="mono-badge">[ 06 / MODULES ]</span>
       </div>
 
-      <div class="qa-grid">
-        <div class="qa-btn" (click)="router.navigate(['/projects'])">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      <div class="qa-flush-grid">
+        <button type="button" class="qa-flush-btn" (click)="router.navigate(['/projects'])">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
           </svg>
           <span>Manage Projects</span>
-        </div>
+        </button>
 
-        <div class="qa-btn" (click)="router.navigate(['/articles'])">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        <button type="button" class="qa-flush-btn" (click)="router.navigate(['/articles'])">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l4 4v10a2 2 0 0 1-2 2z"/><polyline points="14 4 14 8 18 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
           </svg>
           <span>Manage Articles</span>
-        </div>
+        </button>
 
-        <div class="qa-btn" (click)="router.navigate(['/resume'])">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        <button type="button" class="qa-flush-btn" (click)="router.navigate(['/resume'])">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
           </svg>
           <span>Update Resume</span>
-        </div>
+        </button>
 
-        <div class="qa-btn" (click)="router.navigate(['/profile'])">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="qa-flush-btn" (click)="router.navigate(['/profile'])">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
           </svg>
           <span>Edit Profile</span>
-        </div>
+        </button>
 
-        <div class="qa-btn" (click)="router.navigate(['/inquiries'])">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <button type="button" class="qa-flush-btn" (click)="router.navigate(['/inquiries'])">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
           </svg>
           <span>View Inquiries</span>
-        </div>
+        </button>
 
-        <a class="qa-btn" href="http://127.0.0.1:5500/portfolio-main/index.html" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <a class="qa-flush-btn" href="https://adejorooluwatobi.github.io/portfolio/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
           </svg>
-          <span>Live Site Preview</span>
+          <span>Live Site Preview ↗</span>
         </a>
       </div>
     </div>
 
-    <!-- Dual Column: Recent Inquiries & System Telemetry -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px;">
-      <!-- Left: Recent Inquiries -->
-      <div class="card card-pad">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-          <div>
-            <h3 class="card-title">Recent Contact Inquiries</h3>
-            <p class="card-sub">Messages submitted through portfolio contact form</p>
-          </div>
-          <button (click)="router.navigate(['/inquiries'])" style="background: none; border: none; font-size: 12.5px; color: var(--accent); font-weight: 600; cursor: pointer;">
+    <!-- Row 3: Dual Column — Recent Inquiries & System Telemetry -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px;">
+      <!-- Left: Recent Contact Inquiries -->
+      <div class="machined-card" style="overflow: hidden; display: flex; flex-direction: column;">
+        <div style="padding: 13px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span class="font-mono" style="font-size: 11px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 0.08em;">Recent Contact Inquiries</span>
+          <button (click)="router.navigate(['/inquiries'])" class="font-mono" style="background: none; border: none; font-size: 11px; color: var(--text2); font-weight: 500; cursor: pointer;">
             View All →
           </button>
         </div>
 
-        <div *ngIf="recentInquiries.length === 0" style="padding: 36px 16px; text-align: center; color: var(--muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface2);">
-          <svg width="34" height="34" style="margin: 0 auto 8px; color: var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <div *ngIf="recentInquiries.length === 0" style="padding: 40px 20px; text-align: center; color: var(--muted); font-size: 12.5px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <svg width="28" height="28" style="margin-bottom: 8px; color: var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
           </svg>
           <p style="font-weight: 600; color: var(--text); margin-bottom: 2px;">No inquiries recorded yet</p>
-          <p style="font-size: 12px; margin: 0;">Submissions through your portfolio will arrive here in real-time.</p>
+          <p style="font-size: 12px; margin: 0;">Submissions from your public portfolio appear here in real-time.</p>
         </div>
 
-        <div *ngIf="recentInquiries.length > 0" style="display: flex; flex-direction: column; gap: 10px;">
-          <div *ngFor="let item of recentInquiries" style="padding: 12px 14px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+        <div *ngIf="recentInquiries.length > 0">
+          <div *ngFor="let item of recentInquiries; let last = last"
+               [style.border-bottom]="last ? 'none' : '1px solid var(--border)'"
+               style="padding: 14px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
             <div style="flex: 1; min-width: 0;">
-              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                <span style="font-size: 13.5px; font-weight: 700; color: var(--text);">{{ item.senderName }}</span>
-                <span *ngIf="!item.isRead" style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; background: rgba(59, 130, 246, 0.15); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.3);">NEW</span>
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
+                <span class="stat-dot" [style.background]="!item.isRead ? 'var(--warn)' : 'var(--accent)'"></span>
+                <span style="font-size: 13px; font-weight: 600; color: var(--text);">{{ item.senderName }}</span>
+                <span *ngIf="!item.isRead" class="status-pill-warn" style="padding: 1px 7px; font-size: 9.5px;">NEW</span>
+                <span class="font-mono" style="font-size: 10.5px; color: var(--muted); margin-left: auto;">{{ item.submittedAt | date:'mediumDate' }}</span>
               </div>
-              <div style="font-size: 12px; color: var(--muted); margin-bottom: 4px;">{{ item.senderEmail }} &bull; {{ item.submittedAt | date:'mediumDate' }}</div>
-              <p style="font-size: 12.5px; color: var(--text2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0;">{{ item.message }}</p>
+              <p style="font-size: 12px; color: var(--text2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0;">{{ item.message }}</p>
             </div>
 
-            <button 
-              *ngIf="!item.isRead" 
+            <button
+              *ngIf="!item.isRead"
               (click)="markAsRead(item)"
-              style="padding: 5px 10px; border-radius: 7px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25); color: var(--accent); font-size: 11px; font-weight: 600; cursor: pointer; flex-shrink: 0;"
+              class="btn-secondary"
+              style="padding: 4px 9px; font-size: 11px; flex-shrink: 0;"
             >
               Mark Read
             </button>
@@ -182,56 +173,47 @@
         </div>
       </div>
 
-      <!-- Right: System & Infrastructure Telemetry -->
-      <div class="card card-pad">
-        <div style="margin-bottom: 16px;">
-          <h3 class="card-title">Production Infrastructure</h3>
-          <p class="card-sub">Architecture and backend microservice health status</p>
+      <!-- Right: System Telemetry -->
+      <div class="machined-card" style="overflow: hidden; display: flex; flex-direction: column;">
+        <div style="padding: 13px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span class="font-mono" style="font-size: 11px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 0.08em;">System Telemetry</span>
+          <span class="font-mono" style="display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; color: var(--accent);">
+            <span class="stat-dot"></span>
+            <span>API ONLINE</span>
+          </span>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div style="padding: 12px 14px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></div>
-              <div>
-                <div style="font-size: 13px; font-weight: 600; color: var(--text);">ASP.NET Core 10 Web API</div>
-                <div style="font-size: 11px; color: var(--muted);">http://localhost:5024/api</div>
-              </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="padding: 13px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text);">ASP.NET Core Web API</div>
+              <div class="font-mono" style="font-size: 11px; color: var(--muted); margin-top: 1px;">REST Backend &amp; Media Pipeline</div>
             </div>
-            <span style="font-size: 11px; font-weight: 700; color: var(--success);">ONLINE</span>
+            <span class="status-pill">ONLINE</span>
           </div>
 
-          <div style="padding: 12px 14px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></div>
-              <div>
-                <div style="font-size: 13px; font-weight: 600; color: var(--text);">PostgreSQL Database</div>
-                <div style="font-size: 11px; color: var(--muted);">portfolio_db on port 5432</div>
-              </div>
+          <div style="padding: 13px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text);">PostgreSQL Database</div>
+              <div class="font-mono" style="font-size: 11px; color: var(--muted); margin-top: 1px;">Managed Neon Cloud Cluster</div>
             </div>
-            <span style="font-size: 11px; font-weight: 700; color: var(--success);">CONNECTED</span>
+            <span class="mono-badge" style="color: var(--accent);">CONNECTED</span>
           </div>
 
-          <div style="padding: 12px 14px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 8px #3b82f6;"></div>
-              <div>
-                <div style="font-size: 13px; font-weight: 600; color: var(--text);">JWT Bearer Authentication</div>
-                <div style="font-size: 11px; color: var(--muted);">120-minute sliding session</div>
-              </div>
+          <div style="padding: 13px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text);">JWT Bearer Authentication</div>
+              <div class="font-mono" style="font-size: 11px; color: var(--muted); margin-top: 1px;">120-minute sliding session</div>
             </div>
-            <span style="font-size: 11px; font-weight: 700; color: var(--accent);">SECURED</span>
+            <span class="mono-badge">JWT VALID</span>
           </div>
 
-          <div style="padding: 12px 14px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 8px #8b5cf6;"></div>
-              <div>
-                <div style="font-size: 13px; font-weight: 600; color: var(--text);">Interactive Scalar UI</div>
-                <div style="font-size: 11px; color: var(--muted);">http://localhost:5024/scalar/v1</div>
-              </div>
+          <div style="padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text);">Public Portfolio Frontend</div>
+              <div class="font-mono" style="font-size: 11px; color: var(--muted); margin-top: 1px;">adejorooluwatobi.github.io/portfolio</div>
             </div>
-            <a href="http://localhost:5024/scalar/v1" target="_blank" rel="noopener noreferrer" style="font-size: 11.5px; font-weight: 700; color: var(--accent2); text-decoration: none;">OPEN →</a>
+            <a href="https://adejorooluwatobi.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="mono-badge" style="text-decoration: none; color: var(--text);">OPEN ↗</a>
           </div>
         </div>
       </div>
