@@ -68,7 +68,7 @@
             style="width: 100%; height: 100%; object-fit: cover;"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <div [style.display]="profile.avatarImageUrl ? 'none' : 'flex'" style="font-size: 26px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #2563eb, #1d4ed8); width: 100%; height: 100%; align-items: center; justify-content: center;">
+          <div [style.display]="profile.avatarImageUrl ? 'none' : 'flex'" style="font-size: 26px; font-weight: 800; color: var(--btn-primary-ink); background: var(--btn-primary-bg); width: 100%; height: 100%; align-items: center; justify-content: center;">
             {{ profile.fullName ? profile.fullName[0] : 'O' }}
           </div>
         </div>
@@ -113,88 +113,88 @@
       <!-- Contact Info -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 20px;">
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Email Address</label>
-          <input type="email" [(ngModel)]="profile.email" placeholder="e.g. contact@example.com" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Email Address</label>
+          <input type="email" [(ngModel)]="profile.email" placeholder="e.g. contact@example.com" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Phone (Dialing Format)</label>
-          <input type="text" [(ngModel)]="profile.phone" placeholder="e.g. +2347080506879" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Phone (Dialing Format)</label>
+          <input type="text" [(ngModel)]="profile.phone" placeholder="e.g. +2347080506879" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Phone (Display Format)</label>
-          <input type="text" [(ngModel)]="profile.phoneDisplay" placeholder="e.g. +234 708 050 6879" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Phone (Display Format)</label>
+          <input type="text" [(ngModel)]="profile.phoneDisplay" placeholder="e.g. +234 708 050 6879" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 20px;">
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">WhatsApp URL</label>
-          <input type="text" [(ngModel)]="profile.whatsappUrl" placeholder="https://wa.me/234..." style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">WhatsApp URL</label>
+          <input type="text" [(ngModel)]="profile.whatsappUrl" placeholder="https://wa.me/234..." style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Location</label>
-          <input type="text" [(ngModel)]="profile.location" placeholder="e.g. Lagos Nigeria" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Location</label>
+          <input type="text" [(ngModel)]="profile.location" placeholder="e.g. Lagos Nigeria" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Location (Display Format)</label>
-          <input type="text" [(ngModel)]="profile.locationDisplay" placeholder="e.g. Lagos / Remote Global" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Location (Display Format)</label>
+          <input type="text" [(ngModel)]="profile.locationDisplay" placeholder="e.g. Lagos / Remote Global" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
       </div>
 
       <!-- CV Document File -->
-      <div style="padding: 16px; background: #090d16; border: 1px solid #1e293b; border-radius: 12px; margin-bottom: 20px;">
-        <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Curriculum Vitae (CV) Document</label>
+      <div style="padding: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Curriculum Vitae (CV) Document</label>
         <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
           <input 
             type="text" 
             [(ngModel)]="profile.cvFileUrl" 
             placeholder="assets/doc/... or https://..."
-            style="flex: 1; padding: 9px 12px; background: #0b1120; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+            style="flex: 1; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
           />
-          <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: rgba(30, 41, 59, 0.9); border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;">
+          <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text2); font-size: 12px; font-weight: 600; cursor: pointer;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <span>{{ isUploadingCv ? 'Uploading...' : 'Upload Document' }}</span>
             <input type="file" accept=".pdf,.doc,.docx" (change)="onCvSelected($event)" style="display: none;" [disabled]="isUploadingCv" />
           </label>
         </div>
         <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 11px; color: #94a3b8;">Download Filename:</span>
-          <input type="text" [(ngModel)]="profile.cvDownloadName" placeholder="OLUWATOBI_Adejoro_CV.docx" style="padding: 4px 8px; background: #0b1120; border: 1px solid #334155; border-radius: 6px; color: #60a5fa; font-size: 12px;" />
+          <span style="font-size: 11px; color: var(--muted);">Download Filename:</span>
+          <input type="text" [(ngModel)]="profile.cvDownloadName" placeholder="OLUWATOBI_Adejoro_CV.docx" style="padding: 4px 8px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;" />
         </div>
       </div>
 
       <!-- Availability & Metrics -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; padding: 16px; background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b; border-radius: 12px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; padding: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;">
         <div>
-          <label style="display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 6px;">Availability Status</label>
+          <label style="display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">Availability Status</label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
             <input type="checkbox" [(ngModel)]="profile.isAvailable" style="width: 16px; height: 16px; accent-color: #10b981;" />
-            <span style="font-size: 12px; font-weight: 600; color: #fff;">{{ profile.isAvailable ? 'Available Now' : 'Engaged' }}</span>
+            <span style="font-size: 12px; font-weight: 600; color: var(--text);">{{ profile.isAvailable ? 'Available Now' : 'Engaged' }}</span>
           </label>
         </div>
 
         <div>
-          <label style="display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 4px;">Status Text</label>
-          <input type="text" [(ngModel)]="profile.availabilityText" placeholder="Available for opportunities" style="width: 100%; padding: 6px 10px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 12px;" />
+          <label style="display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px;">Status Text</label>
+          <input type="text" [(ngModel)]="profile.availabilityText" placeholder="Available for opportunities" style="width: 100%; padding: 6px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;" />
         </div>
 
         <div>
-          <label style="display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 4px;">Years Experience</label>
+          <label style="display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px;">Years Experience</label>
           <div style="display: flex; gap: 6px;">
-            <input type="number" [(ngModel)]="profile.yearsExperience" style="width: 60px; padding: 6px 8px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 12px;" />
-            <input type="text" [(ngModel)]="profile.yearsExperienceSuffix" placeholder="4+" style="width: 50px; padding: 6px 8px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 12px;" />
+            <input type="number" [(ngModel)]="profile.yearsExperience" style="width: 60px; padding: 6px 8px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;" />
+            <input type="text" [(ngModel)]="profile.yearsExperienceSuffix" placeholder="4+" style="width: 50px; padding: 6px 8px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;" />
           </div>
         </div>
 
         <div>
-          <label style="display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 4px;">Projects Count</label>
+          <label style="display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px;">Projects Count</label>
           <div style="display: flex; gap: 6px;">
-            <input type="number" [(ngModel)]="profile.projectsCompleted" style="width: 60px; padding: 6px 8px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 12px;" />
-            <input type="text" [(ngModel)]="profile.projectsCompletedSuffix" placeholder="25+" style="width: 50px; padding: 6px 8px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 12px;" />
+            <input type="number" [(ngModel)]="profile.projectsCompleted" style="width: 60px; padding: 6px 8px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;" />
+            <input type="text" [(ngModel)]="profile.projectsCompletedSuffix" placeholder="25+" style="width: 50px; padding: 6px 8px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;" />
           </div>
         </div>
       </div>
@@ -204,9 +204,9 @@
         <button 
           (click)="saveProfile()"
           [disabled]="isSavingProfile"
-          style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #3b82f6); border: none; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);"
+          style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 10px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-bg); color: var(--btn-primary-ink); font-size: 13px; font-weight: 700; cursor: pointer;"
         >
-          <div *ngIf="isSavingProfile" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <div *ngIf="isSavingProfile" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--text); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
           <span>{{ isSavingProfile ? 'Saving Changes...' : 'Save Personal Details' }}</span>
         </button>
       </div>
@@ -325,9 +325,9 @@
         <button 
           (click)="saveHero()"
           [disabled]="isSavingHero"
-          style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #3b82f6); border: none; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);"
+          style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 10px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-bg); color: var(--btn-primary-ink); font-size: 13px; font-weight: 700; cursor: pointer;"
         >
-          <div *ngIf="isSavingHero" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <div *ngIf="isSavingHero" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--text); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
           <span>{{ isSavingHero ? 'Saving Changes...' : 'Save Hero & Bio Narrative' }}</span>
         </button>
       </div>
@@ -344,7 +344,7 @@
       </div>
       <button 
         (click)="openCreateSocialModal()"
-        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer;"
+        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer;"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>Add Channel</span>
@@ -394,7 +394,7 @@
       </div>
       <button 
         (click)="openAddDiscipline()"
-        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer;"
+        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer;"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>Add Competency Card</span>
@@ -403,13 +403,13 @@
 
     <!-- Loading Spinner -->
     <div *ngIf="isLoadingDisciplines" style="display: flex; justify-content: center; padding: 50px 0;">
-      <div style="width: 36px; height: 36px; border: 3px solid rgba(59, 130, 246, 0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+      <div style="width: 36px; height: 36px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
     </div>
 
     <!-- Empty State -->
     <div *ngIf="!isLoadingDisciplines && disciplines.length === 0" style="text-align: center; padding: 50px 20px; background: var(--surface2); border: 1px dashed var(--border); border-radius: 16px;">
       <p style="color: var(--muted); font-size: 14px; margin-bottom: 12px;">No competencies created yet.</p>
-      <button (click)="openAddDiscipline()" style="padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;">
+      <button (click)="openAddDiscipline()" style="padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;">
         + Create First Competency
       </button>
     </div>
@@ -530,7 +530,7 @@
       </div>
       <button 
         (click)="openCreatePhilosophy()"
-        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.15s;"
+        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.15s;"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>Add Philosophy Card</span>
@@ -539,13 +539,13 @@
 
     <!-- Loading Spinner -->
     <div *ngIf="isLoadingPhilosophies" style="display: flex; justify-content: center; padding: 50px 0;">
-      <div style="width: 36px; height: 36px; border: 3px solid rgba(59, 130, 246, 0.2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+      <div style="width: 36px; height: 36px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
     </div>
 
     <!-- Empty State -->
     <div *ngIf="!isLoadingPhilosophies && philosophies.length === 0" style="text-align: center; padding: 50px 20px; background: var(--surface2); border: 1px dashed var(--border); border-radius: 16px;">
       <p style="color: var(--muted); font-size: 14px; margin-bottom: 12px;">No philosophy cards defined yet.</p>
-      <button (click)="openCreatePhilosophy()" style="padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;">
+      <button (click)="openCreatePhilosophy()" style="padding: 8px 16px; border-radius: 8px; background: var(--accent); border: none; color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;">
         + Create First Card
       </button>
     </div>
@@ -599,34 +599,34 @@
   <!-- ================= DISCIPLINE ADD / EDIT MODAL ================= -->
   <div *ngIf="isDisciplineModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); z-index: 105; display: flex; align-items: center; justify-content: center; padding: 20px;">
-    <div style="width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 4px;">
+    <div style="width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;">
         {{ isEditingDiscipline ? 'Edit Competency Card' : 'Add Competency Card' }}
       </h3>
-      <p style="font-size: 12px; color: #94a3b8; margin-bottom: 20px;">Configure engineering domain, icon, description, and technology tags.</p>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 20px;">Configure engineering domain, icon, description, and technology tags.</p>
 
       <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
         <!-- Title -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Title *</label>
-          <input type="text" [(ngModel)]="disciplineForm.title" placeholder="e.g. UI / UX Engineering" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Title *</label>
+          <input type="text" [(ngModel)]="disciplineForm.title" placeholder="e.g. UI / UX Engineering" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
         <!-- Row: Index Tag & Sort Order -->
         <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Index Tag</label>
-            <input type="text" [(ngModel)]="disciplineForm.indexTag" placeholder="e.g. 01 // FRONTEND" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; font-family: monospace;" />
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Index Tag</label>
+            <input type="text" [(ngModel)]="disciplineForm.indexTag" placeholder="e.g. 01 // FRONTEND" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px; font-family: monospace;" />
           </div>
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Sort Order</label>
-            <input type="number" [(ngModel)]="disciplineForm.sortOrder" style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Sort Order</label>
+            <input type="number" [(ngModel)]="disciplineForm.sortOrder" style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
           </div>
         </div>
 
         <!-- Icon Picker & Preview -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Icon (Material Symbols)</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Icon (Material Symbols)</label>
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"
                  [style.background]="(disciplineForm.accentColor || '#8b5cf6') + '22'"
@@ -668,19 +668,19 @@
                 {{ disciplineForm.icon }}
               </span>
             </div>
-            <select [(ngModel)]="disciplineForm.icon" style="flex: 1; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;">
+            <select [(ngModel)]="disciplineForm.icon" style="flex: 1; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;">
               <option *ngFor="let ic of commonIcons" [value]="ic.value">{{ ic.label }}</option>
             </select>
-            <input type="text" [(ngModel)]="disciplineForm.icon" placeholder="or custom icon key" style="width: 140px; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+            <input type="text" [(ngModel)]="disciplineForm.icon" placeholder="or custom icon key" style="width: 140px; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
           </div>
         </div>
 
         <!-- Accent Color & Swatches -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Accent & Icon Color</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Accent & Icon Color</label>
           <div style="display: flex; align-items: center; gap: 10px;">
-            <input type="color" [(ngModel)]="disciplineForm.accentColor" style="width: 44px; height: 38px; border: 1px solid #334155; border-radius: 8px; background: #090d16; cursor: pointer; padding: 2px;" />
-            <input type="text" [(ngModel)]="disciplineForm.accentColor" placeholder="#8b5cf6" style="width: 120px; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-family: monospace; font-size: 13px;" />
+            <input type="color" [(ngModel)]="disciplineForm.accentColor" style="width: 44px; height: 38px; border: 1px solid var(--input-border); border-radius: 8px; background: var(--input-bg); cursor: pointer; padding: 2px;" />
+            <input type="text" [(ngModel)]="disciplineForm.accentColor" placeholder="#8b5cf6" style="width: 120px; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-family: monospace; font-size: 13px;" />
             
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
               <button 
@@ -690,7 +690,7 @@
                 [title]="c.label"
                 [style.background]="c.value"
                 [style.transform]="disciplineForm.accentColor === c.value ? 'scale(1.2)' : 'scale(1)'"
-                [style.border]="disciplineForm.accentColor === c.value ? '2px solid #fff' : '2px solid transparent'"
+                [style.border]="disciplineForm.accentColor === c.value ? '2px solid var(--text)' : '2px solid transparent'"
                 style="width: 24px; height: 24px; border-radius: 50%; cursor: pointer; transition: transform 0.15s, border 0.15s; outline: none; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">
               </button>
             </div>
@@ -699,23 +699,23 @@
 
         <!-- Description -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Description *</label>
-          <textarea [(ngModel)]="disciplineForm.description" rows="4" placeholder="Brief summary of your competency, methods, and delivery standards..." style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Description *</label>
+          <textarea [(ngModel)]="disciplineForm.description" rows="4" placeholder="Brief summary of your competency, methods, and delivery standards..." style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
         </div>
 
         <!-- Technology Tags Chip Input -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Technologies & Skills</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Technologies & Skills</label>
           <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-            <input type="text" [(ngModel)]="newDisciplineTag" (keydown.enter)="$event.preventDefault(); addDisciplineTag()" placeholder="e.g. React 18, Next.js, Docker..." style="flex: 1; padding: 8px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
-            <button type="button" (click)="addDisciplineTag()" style="padding: 8px 16px; border-radius: 8px; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+            <input type="text" [(ngModel)]="newDisciplineTag" (keydown.enter)="$event.preventDefault(); addDisciplineTag()" placeholder="e.g. React 18, Next.js, Docker..." style="flex: 1; padding: 8px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
+            <button type="button" (click)="addDisciplineTag()" style="padding: 8px 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-light); color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer;">
               Add
             </button>
           </div>
 
           <!-- Tags List -->
           <div class="modal-chip-box">
-            <span *ngIf="disciplineForm.tags.length === 0" style="color: #64748b; font-size: 12px; font-style: italic;">
+            <span *ngIf="disciplineForm.tags.length === 0" style="color: var(--muted); font-size: 12px; font-style: italic;">
               No tags added yet. Type a technology name above and press Add or Enter.
             </span>
             <span *ngFor="let t of disciplineForm.tags; let i = index" class="modal-chip">
@@ -728,9 +728,9 @@
         </div>
       </div>
 
-      <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #1e293b; padding-top: 16px;">
+      <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px;">
         <button (click)="closeDisciplineModal()" class="btn-secondary">Cancel</button>
-        <button (click)="saveDiscipline()" [disabled]="isSavingDiscipline" style="padding: 9px 22px; border-radius: 8px; background: #2563eb; border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;">
+        <button (click)="saveDiscipline()" [disabled]="isSavingDiscipline" style="padding: 9px 22px; border-radius: 8px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-bg); color: var(--btn-primary-ink); font-size: 13px; font-weight: 600; cursor: pointer;">
           {{ isSavingDiscipline ? 'Saving...' : 'Save Competency' }}
         </button>
       </div>
@@ -740,10 +740,10 @@
   <!-- ================= DISCIPLINE DELETE CONFIRMATION MODAL ================= -->
   <div *ngIf="isDeleteDisciplineModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px;">
-    <div style="width: 100%; max-width: 440px; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Delete Competency Card</h3>
-      <p style="font-size: 13.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px;">
-        Are you sure you want to remove <strong style="color: #fff;">{{ disciplineToDelete?.title }}</strong>? This action cannot be undone.
+    <div style="width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px;">Delete Competency Card</h3>
+      <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px;">
+        Are you sure you want to remove <strong style="color: var(--text);">{{ disciplineToDelete?.title }}</strong>? This action cannot be undone.
       </p>
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button (click)="closeDeleteDisciplineModal()" class="btn-secondary">Cancel</button>
@@ -757,46 +757,46 @@
   <!-- ================= SOCIAL LINK MODAL ================= -->
   <div *ngIf="isSocialModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); z-index: 105; display: flex; align-items: center; justify-content: center; padding: 20px;">
-    <div style="width: 100%; max-width: 480px; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <h3 style="font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px;">
+    <div style="width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <h3 style="font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px;">
         {{ isEditingSocial ? 'Edit Social Channel' : 'Add Social Channel' }}
       </h3>
-      <p style="font-size: 12px; color: #94a3b8; margin-bottom: 18px;">Configure social network, target URL, and placement.</p>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 18px;">Configure social network, target URL, and placement.</p>
 
       <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Platform</label>
-          <select [(ngModel)]="socialPlatform" (ngModelChange)="onPlatformSelected($event)" style="width: 100%; padding: 8px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;">
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Platform</label>
+          <select [(ngModel)]="socialPlatform" (ngModelChange)="onPlatformSelected($event)" style="width: 100%; padding: 8px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;">
             <option *ngFor="let p of platforms" [value]="p.label">{{ p.label }}</option>
           </select>
         </div>
 
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Title / Label</label>
-          <input type="text" [(ngModel)]="socialTitle" placeholder="e.g. GitHub Profile" style="width: 100%; padding: 8px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Title / Label</label>
+          <input type="text" [(ngModel)]="socialTitle" placeholder="e.g. GitHub Profile" style="width: 100%; padding: 8px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Profile URL</label>
-          <input type="text" [(ngModel)]="socialUrl" placeholder="https://..." style="width: 100%; padding: 8px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Profile URL</label>
+          <input type="text" [(ngModel)]="socialUrl" placeholder="https://..." style="width: 100%; padding: 8px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
-        <div style="display: flex; gap: 14px; padding: 10px; background: #090d16; border: 1px solid #1e293b; border-radius: 8px;">
-          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #cbd5e1; cursor: pointer;">
-            <input type="checkbox" [(ngModel)]="socialShowInHeader" style="accent-color: #2563eb;" /> Header
+        <div style="display: flex; gap: 14px; padding: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); cursor: pointer;">
+            <input type="checkbox" [(ngModel)]="socialShowInHeader" style="accent-color: var(--accent);" /> Header
           </label>
-          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #cbd5e1; cursor: pointer;">
-            <input type="checkbox" [(ngModel)]="socialShowInSidebar" style="accent-color: #2563eb;" /> Sidebar
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); cursor: pointer;">
+            <input type="checkbox" [(ngModel)]="socialShowInSidebar" style="accent-color: var(--accent);" /> Sidebar
           </label>
-          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #cbd5e1; cursor: pointer;">
-            <input type="checkbox" [(ngModel)]="socialShowInFooter" style="accent-color: #2563eb;" /> Footer
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); cursor: pointer;">
+            <input type="checkbox" [(ngModel)]="socialShowInFooter" style="accent-color: var(--accent);" /> Footer
           </label>
         </div>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button (click)="closeSocialModal()" class="btn-secondary">Cancel</button>
-        <button (click)="saveSocial()" style="padding: 8px 20px; border-radius: 8px; background: #2563eb; border: none; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer;">Save Channel</button>
+        <button (click)="saveSocial()" style="padding: 8px 20px; border-radius: 8px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-bg); color: var(--btn-primary-ink); font-size: 12.5px; font-weight: 600; cursor: pointer;">Save Channel</button>
       </div>
     </div>
   </div>
@@ -804,10 +804,10 @@
   <!-- ================= DELETE SOCIAL MODAL ================= -->
   <div *ngIf="isDeleteModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px;">
-    <div style="width: 100%; max-width: 440px; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Delete Channel</h3>
-      <p style="font-size: 13.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px;">
-        Are you sure you want to remove <strong style="color: #fff;">{{ socialToDelete?.title }}</strong>?
+    <div style="width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px;">Delete Channel</h3>
+      <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px;">
+        Are you sure you want to remove <strong style="color: var(--text);">{{ socialToDelete?.title }}</strong>?
       </p>
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button (click)="closeDeleteModal()" class="btn-secondary">Cancel</button>
@@ -819,22 +819,22 @@
   <!-- ================= PHILOSOPHY ADD / EDIT MODAL ================= -->
   <div *ngIf="isPhilosophyModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); z-index: 105; display: flex; align-items: center; justify-content: center; padding: 20px;">
-    <div style="width: 100%; max-width: 520px; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 4px;">
+    <div style="width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;">
         {{ isEditingPhilosophy ? 'Edit Philosophy Card' : 'Add Philosophy Card' }}
       </h3>
-      <p style="font-size: 12px; color: #94a3b8; margin-bottom: 20px;">Configure the engineering title, icon, description, and display order.</p>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 20px;">Configure the engineering title, icon, description, and display order.</p>
 
       <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
         <!-- Title -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Title *</label>
-          <input type="text" [(ngModel)]="philosophyForm.title" placeholder="e.g. Performance First, Enterprise Grade, Fluid UI / UX..." style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Title *</label>
+          <input type="text" [(ngModel)]="philosophyForm.title" placeholder="e.g. Performance First, Enterprise Grade, Fluid UI / UX..." style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
 
         <!-- Icon Picker & Live Preview -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Icon *</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Icon *</label>
           <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
             <div [style.background]="(philosophyForm.accentColor || '#8b5cf6') + '22'"
                  [style.color]="philosophyForm.accentColor || '#8b5cf6'"
@@ -842,19 +842,19 @@
                  style="width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <span class="material-symbols-outlined" style="font-size: 24px;">{{ philosophyForm.icon || 'speed' }}</span>
             </div>
-            <select [(ngModel)]="philosophyForm.icon" style="flex: 1; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;">
+            <select [(ngModel)]="philosophyForm.icon" style="flex: 1; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;">
               <option *ngFor="let ic of philosophyPresetIcons" [value]="ic.value">{{ ic.label }}</option>
             </select>
-            <input type="text" [(ngModel)]="philosophyForm.icon" placeholder="or custom key" style="width: 130px; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+            <input type="text" [(ngModel)]="philosophyForm.icon" placeholder="or custom key" style="width: 130px; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
           </div>
         </div>
 
         <!-- Accent Color & Swatches -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Accent & Icon Color</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Accent & Icon Color</label>
           <div style="display: flex; align-items: center; gap: 10px;">
-            <input type="color" [(ngModel)]="philosophyForm.accentColor" style="width: 44px; height: 38px; border: 1px solid #334155; border-radius: 8px; background: #090d16; cursor: pointer; padding: 2px;" />
-            <input type="text" [(ngModel)]="philosophyForm.accentColor" placeholder="#8b5cf6" style="width: 120px; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-family: monospace; font-size: 13px;" />
+            <input type="color" [(ngModel)]="philosophyForm.accentColor" style="width: 44px; height: 38px; border: 1px solid var(--input-border); border-radius: 8px; background: var(--input-bg); cursor: pointer; padding: 2px;" />
+            <input type="text" [(ngModel)]="philosophyForm.accentColor" placeholder="#8b5cf6" style="width: 120px; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-family: monospace; font-size: 13px;" />
             
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
               <button 
@@ -864,7 +864,7 @@
                 [title]="c.label"
                 [style.background]="c.value"
                 [style.transform]="philosophyForm.accentColor === c.value ? 'scale(1.2)' : 'scale(1)'"
-                [style.border]="philosophyForm.accentColor === c.value ? '2px solid #fff' : '2px solid transparent'"
+                [style.border]="philosophyForm.accentColor === c.value ? '2px solid var(--text)' : '2px solid transparent'"
                 style="width: 24px; height: 24px; border-radius: 50%; cursor: pointer; transition: transform 0.15s, border 0.15s; outline: none; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">
               </button>
             </div>
@@ -873,21 +873,21 @@
 
         <!-- Description -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Description *</label>
-          <textarea [(ngModel)]="philosophyForm.description" rows="3" placeholder="e.g. Sub-second latencies, tree-shaken bundles, optimized SQL queries & Redis caching." style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Description *</label>
+          <textarea [(ngModel)]="philosophyForm.description" rows="3" placeholder="e.g. Sub-second latencies, tree-shaken bundles, optimized SQL queries & Redis caching." style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
         </div>
 
         <!-- Sort Order -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Sort Order</label>
-          <input type="number" [(ngModel)]="philosophyForm.sortOrder" style="width: 100px; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;" />
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Sort Order</label>
+          <input type="number" [(ngModel)]="philosophyForm.sortOrder" style="width: 100px; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;" />
         </div>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button (click)="closePhilosophyModal()" class="btn-secondary">Cancel</button>
-        <button (click)="savePhilosophy()" [disabled]="isSavingPhilosophy" style="padding: 9px 22px; border-radius: 8px; background: #2563eb; border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
-          <span *ngIf="isSavingPhilosophy" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite;"></span>
+        <button (click)="savePhilosophy()" [disabled]="isSavingPhilosophy" style="padding: 9px 22px; border-radius: 8px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-bg); color: var(--btn-primary-ink); font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+          <span *ngIf="isSavingPhilosophy" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--text); border-radius: 50%; animation: spin 1s linear infinite;"></span>
           <span>{{ isEditingPhilosophy ? 'Update Card' : 'Create Card' }}</span>
         </button>
       </div>
@@ -897,10 +897,10 @@
   <!-- ================= DELETE PHILOSOPHY MODAL ================= -->
   <div *ngIf="isDeletePhilosophyModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px;">
-    <div style="width: 100%; max-width: 440px; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Delete Philosophy Card</h3>
-      <p style="font-size: 13.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px;">
-        Are you sure you want to remove <strong style="color: #fff;">{{ philosophyToDelete?.title }}</strong>? This will remove it from your homepage philosophy badges.
+    <div style="width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px;">Delete Philosophy Card</h3>
+      <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px;">
+        Are you sure you want to remove <strong style="color: var(--text);">{{ philosophyToDelete?.title }}</strong>? This will remove it from your homepage philosophy badges.
       </p>
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button (click)="closeDeletePhilosophyModal()" class="btn-secondary">Cancel</button>

@@ -275,7 +275,7 @@
       <!-- Drawer Header -->
       <div style="padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #7c3aed); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
+          <div style="width: 44px; height: 44px; border-radius: 10px; background: var(--btn-primary-bg); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--btn-primary-ink);">
             {{ getInitials(selectedInquiry.senderName) }}
           </div>
           <div>
@@ -310,7 +310,7 @@
         <!-- Reply Primary Button -->
         <button 
           (click)="replyEmail(selectedInquiry)"
-          style="display: inline-flex; align-items: center; gap: 6px; background: var(--accent); border: none; color: #fff; font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 7px; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
+          style="display: inline-flex; align-items: center; gap: 6px; background: var(--accent); border: none; color: #fff; font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 7px; cursor: pointer;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="15 3 21 3 21 9"/>
             <polyline points="9 21 3 21 3 15"/>
