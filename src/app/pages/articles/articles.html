@@ -180,7 +180,7 @@
         </div>
 
         <!-- Footer Actions -->
-        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #1e293b;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border);">
           <!-- Social / External Links -->
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <!-- Dynamic Links -->
@@ -190,22 +190,22 @@
                  target="_blank" 
                  rel="noopener noreferrer"
                  [title]="link.title"
-                 style="width: 30px; height: 30px; border-radius: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; display: flex; align-items: center; justify-content: center; color: #cbd5e1; text-decoration: none; transition: all 0.15s;"
+                 style="width: 30px; height: 30px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text2); text-decoration: none; transition: all 0.15s;"
               >
                 <!-- LinkedIn -->
-                <svg *ngIf="getLinkIcon(link.icon) === 'linkedin'" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: #38bdf8;">
+                <svg *ngIf="getLinkIcon(link.icon) === 'linkedin'" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent);">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.59 1.59 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6z"/>
                 </svg>
                 <!-- Twitter / X -->
-                <svg *ngIf="getLinkIcon(link.icon) === 'twitter' || getLinkIcon(link.icon) === 'x'" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color: #cbd5e1;">
+                <svg *ngIf="getLinkIcon(link.icon) === 'twitter' || getLinkIcon(link.icon) === 'x'" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text2);">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
                 <!-- GitHub -->
-                <svg *ngIf="getLinkIcon(link.icon) === 'github'" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: #e2e8f0;">
+                <svg *ngIf="getLinkIcon(link.icon) === 'github'" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text2);">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
                 <!-- Medium / Dev.to / Globe / Default -->
-                <svg *ngIf="!['linkedin', 'twitter', 'x', 'github'].includes(getLinkIcon(link.icon))" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #a78bfa;">
+                <svg *ngIf="!['linkedin', 'twitter', 'x', 'github'].includes(getLinkIcon(link.icon))" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
                   <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                 </svg>
               </a>
@@ -218,7 +218,7 @@
                  target="_blank" 
                  rel="noopener noreferrer"
                  title="View on LinkedIn"
-                 style="width: 30px; height: 30px; border-radius: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; display: flex; align-items: center; justify-content: center; color: #38bdf8; text-decoration: none;"
+                 style="width: 30px; height: 30px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none;"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.59 1.59 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6z"/>
@@ -229,7 +229,7 @@
                  target="_blank" 
                  rel="noopener noreferrer"
                  title="View on X (Twitter)"
-                 style="width: 30px; height: 30px; border-radius: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; display: flex; align-items: center; justify-content: center; color: #cbd5e1; text-decoration: none;"
+                 style="width: 30px; height: 30px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text2); text-decoration: none;"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -242,7 +242,7 @@
           <div style="display: flex; align-items: center; gap: 8px;">
             <button 
               (click)="openEditModal(a)"
-              style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.3); color: #c084fc; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;"
+              style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-light); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
               <span>Edit</span>
@@ -251,7 +251,7 @@
             <button 
               (click)="openDeleteModal(a, $event)"
               title="Delete Article"
-              style="width: 30px; height: 30px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); display: flex; align-items: center; justify-content: center; color: #f87171; cursor: pointer; transition: all 0.15s;"
+              style="width: 30px; height: 30px; border-radius: 8px; background: var(--danger-soft); border: 1px solid var(--danger-border); display: flex; align-items: center; justify-content: center; color: var(--danger); cursor: pointer; transition: all 0.15s;"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
             </button>
@@ -266,12 +266,12 @@
        style="display: flex; flex-direction: column; gap: 12px;">
     
     <div *ngFor="let a of filteredArticles" 
-         style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b; border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; transition: border-color 0.15s, box-shadow 0.15s; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
+         style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; transition: border-color 0.15s, box-shadow 0.15s; box-shadow: var(--shadow);">
       
       <!-- Left: Thumbnail & Info -->
       <div style="display: flex; align-items: center; gap: 16px; min-width: 260px; flex: 1;">
         <!-- Thumbnail -->
-        <div style="width: 58px; height: 58px; min-width: 58px; border-radius: 10px; background: #0b1120; border: 1px solid #1e293b; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
+        <div style="width: 58px; height: 58px; min-width: 58px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
           <img 
             *ngIf="a.imageUrl" 
             [src]="a.imageUrl" 
@@ -280,7 +280,7 @@
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div [style.display]="a.imageUrl ? 'none' : 'flex'" 
-               style="width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(59, 130, 246, 0.15)); color: #c084fc;">
+               style="width: 100%; height: 100%; align-items: center; justify-content: center; background: var(--surface2); color: var(--accent);">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l4 4v10a2 2 0 0 1-2 2z"/><polyline points="14 4 14 8 18 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
             </svg>
@@ -290,20 +290,20 @@
         <!-- Info -->
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
-            <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; line-height: 1.3; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 380px;">
+            <h4 style="font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.3; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 380px;">
               {{ a.title }}
             </h4>
             <span *ngIf="a.category" 
-                  style="background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); color: #c084fc; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px;">
+                  style="background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px;">
               {{ a.category }}
             </span>
-            <span style="font-size: 11px; font-family: monospace; color: #64748b; background: #0b1120; padding: 2px 6px; border-radius: 4px; border: 1px solid #1e293b;">
+            <span style="font-size: 11px; font-family: monospace; color: var(--muted); background: var(--surface); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border);">
               /{{ a.slug }}
             </span>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: #94a3b8; flex-wrap: wrap;">
-            <span style="color: #38bdf8; font-weight: 600;">{{ a.publicationType || 'Technical Guide' }}</span>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap;">
+            <span style="color: var(--accent); font-weight: 600;">{{ a.publicationType || 'Technical Guide' }}</span>
             <span>•</span>
             <span style="display: inline-flex; align-items: center; gap: 4px;">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -311,7 +311,7 @@
             </span>
             <span>•</span>
             <span>{{ a.publishedAt ? (a.publishedAt | date:'MMM d, y') : 'Unscheduled' }}</span>
-            <span *ngIf="a.sortOrder !== undefined" style="color: #64748b;">• Order: {{ a.sortOrder }}</span>
+            <span *ngIf="a.sortOrder !== undefined" style="color: var(--muted);">• Order: {{ a.sortOrder }}</span>
           </div>
         </div>
       </div>
@@ -322,12 +322,12 @@
         <button 
           (click)="quickToggleActive(a, $event)"
           title="Click to toggle publish status"
-          [style.background]="a.isActive ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)'"
-          [style.border]="a.isActive ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(245, 158, 11, 0.3)'"
-          [style.color]="a.isActive ? '#34d399' : '#fbbf24'"
+          [style.background]="a.isActive ? 'var(--accent-soft)' : 'var(--warn-soft)'"
+          [style.border]="a.isActive ? '1px solid var(--accent-border)' : '1px solid var(--warn-border)'"
+          [style.color]="a.isActive ? 'var(--accent)' : 'var(--warn)'"
           style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: all 0.15s;"
         >
-          <span [style.background]="a.isActive ? '#34d399' : '#fbbf24'" style="width: 6px; height: 6px; border-radius: 50%;"></span>
+          <span [style.background]="a.isActive ? 'var(--accent)' : 'var(--warn)'" style="width: 6px; height: 6px; border-radius: 50%;"></span>
           {{ a.isActive ? (a.publishStatus || 'Published') : 'Draft' }}
         </button>
 
@@ -335,7 +335,7 @@
         <div style="display: flex; align-items: center; gap: 6px;">
           <button 
             (click)="openEditModal(a)"
-            style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.3); color: #c084fc; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;"
+            style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-light); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             <span>Edit</span>
@@ -344,7 +344,7 @@
           <button 
             (click)="openDeleteModal(a, $event)"
             title="Delete Article"
-            style="width: 30px; height: 30px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); display: flex; align-items: center; justify-content: center; color: #f87171; cursor: pointer; transition: all 0.15s;"
+            style="width: 30px; height: 30px; border-radius: 8px; background: var(--danger-soft); border: 1px solid var(--danger-border); display: flex; align-items: center; justify-content: center; color: var(--danger); cursor: pointer; transition: all 0.15s;"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
           </button>
@@ -357,15 +357,15 @@
   <div *ngIf="isEditorOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); z-index: 100; display: flex; justify-content: flex-end; animation: fadeIn 0.2s ease-out;">
     
-    <div style="width: 100%; max-width: 680px; height: 100vh; background: #0b1120; border-left: 1px solid #1e293b; display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5); animation: slideLeft 0.25s ease-out;">
+    <div style="width: 100%; max-width: 680px; height: 100vh; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5); animation: slideLeft 0.25s ease-out;">
       
       <!-- Drawer Header -->
-      <div style="padding: 18px 24px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; background: #090d16;">
+      <div style="padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--surface2);">
         <div>
-          <h2 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 2px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 2px;">
             {{ isEditing ? 'Edit Article: ' + (formTitle || 'Untitled') : 'Write New Technical Article' }}
           </h2>
-          <p style="font-size: 12px; color: #94a3b8;">
+          <p style="font-size: 12px; color: var(--muted);">
             Configure article metadata, publication type, tags, and social references.
           </p>
         </div>
@@ -373,7 +373,7 @@
         <button 
           (click)="closeEditor()" 
           title="Close drawer"
-          style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid #334155; color: #cbd5e1; display: flex; align-items: center; justify-content: center; cursor: pointer;"
+          style="width: 32px; height: 32px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer;"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -385,27 +385,27 @@
         <!-- Title & Slug -->
         <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;">
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">
-              Article Headline <span style="color: #f87171;">*</span>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">
+              Article Headline <span style="color: var(--danger);">*</span>
             </label>
             <input 
               type="text" 
               [(ngModel)]="formTitle" 
               (ngModelChange)="onTitleChange()"
               placeholder="e.g. Architecting Scalable Microservices with .NET 10"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             />
           </div>
 
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">
-              URL Slug <span style="color: #f87171;">*</span>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">
+              URL Slug <span style="color: var(--danger);">*</span>
             </label>
             <input 
               type="text" 
               [(ngModel)]="formSlug" 
               placeholder="e.g. dotnet10-scalable-microservices"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #c084fc; font-family: monospace; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-family: monospace; font-size: 13px;"
             />
           </div>
         </div>
@@ -413,22 +413,22 @@
         <!-- Category & Publication Type -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Topic / Category</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Topic / Category</label>
             <input 
               type="text" 
               [(ngModel)]="formCategory" 
               placeholder="e.g. Backend & Architecture"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             />
           </div>
 
           <div>
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-              <label style="font-size: 12px; font-weight: 600; color: #cbd5e1;">Publication Type</label>
+              <label style="font-size: 12px; font-weight: 600; color: var(--text2);">Publication Type</label>
               <button 
                 type="button" 
                 (click)="toggleCustomPublicationType()"
-                style="background: none; border: none; color: #38bdf8; font-size: 11px; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline;"
+                style="background: none; border: none; color: var(--accent); font-size: 11px; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline;"
               >
                 {{ isCustomPublicationType ? '← Choose Preset' : '+ Type Custom' }}
               </button>
@@ -439,7 +439,7 @@
               *ngIf="!isCustomPublicationType"
               [(ngModel)]="formPublicationType"
               (change)="onPublicationTypeChange()"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             >
               <option *ngFor="let t of publicationTypes" [value]="t">{{ t }}</option>
               <option value="__custom__">+ Enter Custom Type...</option>
@@ -451,13 +451,13 @@
                 type="text" 
                 [(ngModel)]="formCustomPublicationType" 
                 placeholder="e.g. Case Study, Tutorial, Whitepaper..."
-                style="flex: 1; padding: 9px 12px; background: #090d16; border: 1px solid #38bdf8; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="flex: 1; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--accent); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
               <button 
                 type="button" 
                 (click)="toggleCustomPublicationType()"
                 title="Switch back to presets"
-                style="padding: 8px 12px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;"
+                style="padding: 8px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;"
               >
                 Presets
               </button>
@@ -467,70 +467,70 @@
 
         <!-- Excerpt / Summary -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Article Excerpt / Abstract</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Article Excerpt / Abstract</label>
           <textarea 
             rows="3"
             [(ngModel)]="formExcerpt" 
             placeholder="A compelling executive summary or intro paragraph for the card..."
-            style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; resize: vertical;"
+            style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px; resize: vertical;"
           ></textarea>
         </div>
 
         <!-- Read Time & Published Date -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Read Time (Minutes)</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Read Time (Minutes)</label>
             <input 
               type="number" 
               [(ngModel)]="formReadTimeMinutes" 
               min="1"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             />
           </div>
 
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Publication Date</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Publication Date</label>
             <input 
               type="date" 
               [(ngModel)]="formPublishedDate" 
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             />
           </div>
         </div>
 
         <!-- Image URL & File Upload -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Cover / Header Image</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Cover / Header Image</label>
           <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
             <input 
               type="text" 
               [(ngModel)]="formImageUrl" 
               placeholder="assets/img/blog/... or https://..."
-              style="flex: 1; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="flex: 1; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             />
-            <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: rgba(30, 41, 59, 0.9); border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;">
+            <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text2); font-size: 12px; font-weight: 600; cursor: pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               <span>{{ isUploading ? 'Uploading...' : 'Upload File' }}</span>
               <input type="file" accept="image/*" (change)="onImageFileSelected($event)" style="display: none;" [disabled]="isUploading" />
             </label>
           </div>
           <!-- Image preview -->
-          <div *ngIf="formImageUrl" style="width: 120px; height: 70px; border-radius: 6px; overflow: hidden; border: 1px solid #334155; background: #0b1120;">
+          <div *ngIf="formImageUrl" style="width: 120px; height: 70px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); background: var(--surface);">
             <img [src]="formImageUrl" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview" />
           </div>
         </div>
 
         <!-- Dynamic External Links Section -->
-        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b; border-radius: 12px; padding: 16px;">
+        <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px;">Article External Links</label>
-              <span style="font-size: 11px; color: #94a3b8;">Attach any link (LinkedIn, X/Twitter, Dev.to, Medium, GitHub, Blog) with custom name and icon.</span>
+              <label style="display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px;">Article External Links</label>
+              <span style="font-size: 11px; color: var(--muted);">Attach any link (LinkedIn, X/Twitter, Dev.to, Medium, GitHub, Blog) with custom name and icon.</span>
             </div>
             <button 
               type="button"
               (click)="addArticleLink()"
-              style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; background: rgba(124, 58, 237, 0.2); border: 1px solid rgba(124, 58, 237, 0.4); color: #c084fc; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;"
+              style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-light); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               <span>+ Add Link</span>
@@ -538,20 +538,20 @@
           </div>
 
           <!-- Empty Links State -->
-          <div *ngIf="formLinks.length === 0" style="padding: 16px; border: 1px dashed #334155; border-radius: 8px; text-align: center; color: #64748b; font-size: 12px;">
+          <div *ngIf="formLinks.length === 0" style="padding: 16px; border: 1px dashed var(--border-light); border-radius: 8px; text-align: center; color: var(--muted); font-size: 12px;">
             No external links attached. Click <strong>+ Add Link</strong> to add references (e.g. LinkedIn, Dev.to, Medium, or X Thread).
           </div>
 
           <!-- Links Repeater List -->
           <div *ngIf="formLinks.length > 0" style="display: flex; flex-direction: column; gap: 10px;">
             <div *ngFor="let link of formLinks; let i = index" 
-                 style="display: flex; align-items: center; gap: 8px; background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 10px; flex-wrap: wrap;">
+                 style="display: flex; align-items: center; gap: 8px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; flex-wrap: wrap;">
               <!-- Title -->
               <input 
                 type="text" 
                 [(ngModel)]="link.title" 
                 placeholder="Link Title (e.g. LinkedIn, Medium)" 
-                style="flex: 1.2; min-width: 140px; padding: 7px 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #fff; font-size: 12.5px;" 
+                style="flex: 1.2; min-width: 140px; padding: 7px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12.5px;" 
               />
 
               <!-- URL -->
@@ -559,13 +559,13 @@
                 type="text" 
                 [(ngModel)]="link.url" 
                 placeholder="https://..." 
-                style="flex: 2; min-width: 180px; padding: 7px 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #fff; font-size: 12.5px;" 
+                style="flex: 2; min-width: 180px; padding: 7px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12.5px;" 
               />
 
               <!-- Icon Selector -->
               <select 
                 [(ngModel)]="link.icon" 
-                style="width: 140px; padding: 7px 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #c084fc; font-size: 12px;"
+                style="width: 140px; padding: 7px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;"
               >
                 <option *ngFor="let opt of linkIconPresets" [value]="opt.value">{{ opt.label }}</option>
               </select>
@@ -575,7 +575,7 @@
                 type="button" 
                 (click)="removeArticleLink(i)" 
                 title="Remove Link"
-                style="width: 32px; height: 32px; border-radius: 6px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); color: #f87171; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;"
+                style="width: 32px; height: 32px; border-radius: 6px; background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               </button>
@@ -585,44 +585,44 @@
 
         <!-- Footer Annotation -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Footer Annotation / Source Attribution</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Footer Annotation / Source Attribution</label>
           <input 
             type="text" 
             [(ngModel)]="formFooterAnnotation" 
             placeholder="e.g. bit.ly/46uFXSL or Featured in C# Digest"
-            style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+            style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
           />
         </div>
 
         <!-- Tags -->
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 4px;">Tags & Topics</label>
-          <span style="display: block; font-size: 11px; color: #64748b; margin-bottom: 6px;">Comma-separated tags (e.g. NestJS, REST APIs, Architecture, TypeScript)</span>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 4px;">Tags & Topics</label>
+          <span style="display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px;">Comma-separated tags (e.g. NestJS, REST APIs, Architecture, TypeScript)</span>
           <input 
             type="text" 
             [(ngModel)]="formTagsInput" 
             placeholder="NestJS, REST APIs, TypeScript"
-            style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+            style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
           />
         </div>
 
         <!-- Sort Order & Publish Status -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 14px; background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b; border-radius: 12px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;">
           <div>
-            <label style="display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 4px;">Sort Order</label>
+            <label style="display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px;">Sort Order</label>
             <input 
               type="number" 
               [(ngModel)]="formSortOrder" 
-              style="width: 100%; padding: 6px 10px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 6px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 13px;"
             />
-            <span style="display: block; font-size: 10px; color: #64748b; margin-top: 4px; line-height: 1.3;">1 = Top. New items shift others down; edits swap places.</span>
+            <span style="display: block; font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.3;">1 = Top. New items shift others down; edits swap places.</span>
           </div>
 
           <div>
-            <label style="display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 4px;">Publish Status</label>
+            <label style="display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px;">Publish Status</label>
             <select 
               [(ngModel)]="formPublishStatus"
-              style="width: 100%; padding: 6px 10px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 12px;"
+              style="width: 100%; padding: 6px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;"
             >
               <option value="Published">Published</option>
               <option value="Draft">Draft</option>
@@ -631,10 +631,10 @@
           </div>
 
           <div style="display: flex; flex-direction: column; justify-content: center;">
-            <label style="font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 6px;">Active Display</label>
+            <label style="font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">Active Display</label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-              <input type="checkbox" [(ngModel)]="formIsActive" style="width: 16px; height: 16px; accent-color: #7c3aed;" />
-              <span style="font-size: 12px; font-weight: 600; color: #fff;">{{ formIsActive ? 'Active' : 'Hidden' }}</span>
+              <input type="checkbox" [(ngModel)]="formIsActive" style="width: 16px; height: 16px; accent-color: var(--accent);" />
+              <span style="font-size: 12px; font-weight: 600; color: var(--text);">{{ formIsActive ? 'Active' : 'Hidden' }}</span>
             </label>
           </div>
         </div>
@@ -642,7 +642,7 @@
       </div>
 
       <!-- Drawer Footer -->
-      <div style="padding: 16px 24px; border-top: 1px solid #1e293b; background: #090d16; display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
+      <div style="padding: 16px 24px; border-top: 1px solid var(--border); background: var(--surface2); display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
         <button 
           (click)="closeEditor()"
           class="btn-secondary"
@@ -653,9 +653,9 @@
         <button 
           (click)="saveArticle()"
           [disabled]="isSaving"
-          style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 24px; border-radius: 10px; background: linear-gradient(135deg, #7c3aed, #8b5cf6); border: none; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);"
+          style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 24px; border-radius: 10px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-bg); color: var(--btn-primary-ink); font-size: 13px; font-weight: 700; cursor: pointer;"
         >
-          <div *ngIf="isSaving" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <div *ngIf="isSaving" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--text); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
           <span>{{ isSaving ? 'Saving Changes...' : (isEditing ? 'Save Changes' : 'Publish Article') }}</span>
         </button>
       </div>
@@ -667,14 +667,14 @@
   <div *ngIf="isDeleteModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); z-index: 110; display: flex; align-items: center; justify-content: center; padding: 20px;">
     
-    <div style="width: 100%; max-width: 440px; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.15); color: #f87171; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+    <div style="width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.15); color: var(--danger); display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </div>
 
-      <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Delete Article</h3>
-      <p style="font-size: 13.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px;">
-        Are you sure you want to delete <strong style="color: #fff;">{{ articleToDelete?.title }}</strong>? This action cannot be undone.
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px;">Delete Article</h3>
+      <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px;">
+        Are you sure you want to delete <strong style="color: var(--text);">{{ articleToDelete?.title }}</strong>? This action cannot be undone.
       </p>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
@@ -690,7 +690,7 @@
           [disabled]="isDeleting"
           style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; background: #dc2626; border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;"
         >
-          <div *ngIf="isDeleting" style="width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <div *ngIf="isDeleting" style="width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--text); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
           <span>{{ isDeleting ? 'Deleting...' : 'Delete Permanently' }}</span>
         </button>
       </div>

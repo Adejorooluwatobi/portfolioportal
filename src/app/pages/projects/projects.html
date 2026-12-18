@@ -222,12 +222,12 @@
        style="display: flex; flex-direction: column; gap: 12px;">
     
     <div *ngFor="let p of filteredProjects" 
-         style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b; border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); transition: border-color 0.2s;">
+         style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: var(--shadow); transition: border-color 0.2s;">
       
       <!-- Left: Thumbnail & Details -->
       <div style="display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px;">
         <!-- Thumbnail -->
-        <div style="width: 52px; height: 52px; border-radius: 10px; background: #0b1120; border: 1px solid #1e293b; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <div style="width: 52px; height: 52px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
           <img 
             *ngIf="p.imageUrl" 
             [src]="p.imageUrl" 
@@ -236,7 +236,7 @@
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div [style.display]="p.imageUrl ? 'none' : 'flex'" 
-               style="width: 100%; height: 100%; align-items: center; justify-content: center; background: rgba(37, 99, 235, 0.15); color: #60a5fa;">
+               style="width: 100%; height: 100%; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent);">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
             </svg>
@@ -246,24 +246,24 @@
         <!-- Info -->
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px;">
-            <h3 style="font-size: 15px; font-weight: 700; color: #fff; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px;">
+            <h3 style="font-size: 15px; font-weight: 700; color: var(--text); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px;">
               {{ p.title }}
             </h3>
             <span *ngIf="p.categoryBadgeText" 
-                  style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; font-size: 11px; font-weight: 700; padding: 1.5px 7px; border-radius: 5px;">
+                  style="background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); font-size: 11px; font-weight: 700; padding: 1.5px 7px; border-radius: 5px;">
               {{ p.categoryBadgeText }}
             </span>
             <span *ngIf="p.hasCaseStudy" 
-                  style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); color: #818cf8; font-size: 10.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 5px;">
+                  style="background: var(--surface2); border: 1px solid var(--border-light); color: var(--text2); font-size: 10.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 5px;">
               Case Study
             </span>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #94a3b8; flex-wrap: wrap;">
-            <span *ngIf="p.clientName" style="color: #cbd5e1;">{{ p.clientName }}</span>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); flex-wrap: wrap;">
+            <span *ngIf="p.clientName" style="color: var(--text2);">{{ p.clientName }}</span>
             <span *ngIf="p.timeframe">• {{ p.timeframe }}</span>
-            <span style="color: #64748b;">• Order: {{ p.sortOrder }}</span>
-            <span style="font-family: monospace; color: #64748b;">/{{ p.slug }}</span>
+            <span style="color: var(--muted);">• Order: {{ p.sortOrder }}</span>
+            <span style="font-family: monospace; color: var(--muted);">/{{ p.slug }}</span>
           </div>
         </div>
       </div>
@@ -274,12 +274,12 @@
         <button 
           (click)="quickTogglePublish(p, $event)"
           title="Click to toggle publish status"
-          [style.background]="p.isPublished ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)'"
-          [style.border]="p.isPublished ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(245, 158, 11, 0.3)'"
-          [style.color]="p.isPublished ? '#34d399' : '#fbbf24'"
+          [style.background]="p.isPublished ? 'var(--accent-soft)' : 'var(--warn-soft)'"
+          [style.border]="p.isPublished ? '1px solid var(--accent-border)' : '1px solid var(--warn-border)'"
+          [style.color]="p.isPublished ? 'var(--accent)' : 'var(--warn)'"
           style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s;"
         >
-          <span [style.background]="p.isPublished ? '#34d399' : '#fbbf24'" style="width: 6px; height: 6px; border-radius: 50%;"></span>
+          <span [style.background]="p.isPublished ? 'var(--accent)' : 'var(--warn)'" style="width: 6px; height: 6px; border-radius: 50%;"></span>
           {{ p.isPublished ? 'Published' : 'Draft' }}
         </button>
 
@@ -289,7 +289,7 @@
            target="_blank" 
            rel="noopener noreferrer"
            title="Preview Live Site"
-           style="width: 32px; height: 32px; border-radius: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; display: flex; align-items: center; justify-content: center; color: #94a3b8; text-decoration: none;"
+           style="width: 32px; height: 32px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none;"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
@@ -299,7 +299,7 @@
            target="_blank" 
            rel="noopener noreferrer"
            title="View GitHub Repository"
-           style="width: 32px; height: 32px; border-radius: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; display: flex; align-items: center; justify-content: center; color: #94a3b8; text-decoration: none;"
+           style="width: 32px; height: 32px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none;"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
         </a>
@@ -307,7 +307,7 @@
         <!-- Edit & Delete -->
         <button 
           (click)="openEditModal(p)"
-          style="display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px; background: rgba(37, 99, 235, 0.15); border: 1px solid rgba(37, 99, 235, 0.3); color: #60a5fa; font-size: 12px; font-weight: 600; cursor: pointer;"
+          style="display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-light); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
           <span>Edit</span>
@@ -316,7 +316,7 @@
         <button 
           (click)="openDeleteModal(p, $event)"
           title="Delete Project"
-          style="width: 32px; height: 32px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); display: flex; align-items: center; justify-content: center; color: #f87171; cursor: pointer;"
+          style="width: 32px; height: 32px; border-radius: 8px; background: var(--danger-soft); border: 1px solid var(--danger-border); display: flex; align-items: center; justify-content: center; color: var(--danger); cursor: pointer;"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
         </button>
@@ -330,15 +330,15 @@
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); z-index: 100; display: flex; justify-content: flex-end; animation: fadeIn 0.2s ease-out;">
     
     <!-- Drawer Panel -->
-    <div style="width: 100%; max-width: 680px; height: 100vh; background: #0b1120; border-left: 1px solid #1e293b; display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5); animation: slideLeft 0.25s ease-out;">
+    <div style="width: 100%; max-width: 680px; height: 100vh; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5); animation: slideLeft 0.25s ease-out;">
       
       <!-- Drawer Header -->
-      <div style="padding: 18px 24px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; background: #090d16;">
+      <div style="padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--surface2);">
         <div>
-          <h2 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 2px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 2px;">
             {{ isEditing ? 'Edit Project: ' + (formTitle || 'Untitled') : 'Create New Showcase Project' }}
           </h2>
-          <p style="font-size: 12px; color: #94a3b8;">
+          <p style="font-size: 12px; color: var(--muted);">
             {{ isEditing ? 'Modify project details, tech stack, and case study architecture' : 'Enter project metadata, deliverables, and live URLs' }}
           </p>
         </div>
@@ -346,18 +346,18 @@
         <button 
           (click)="closeEditor()" 
           title="Close drawer"
-          style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid #334155; color: #cbd5e1; display: flex; align-items: center; justify-content: center; cursor: pointer;"
+          style="width: 32px; height: 32px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer;"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <!-- Tab Switcher -->
-      <div style="display: flex; border-bottom: 1px solid #1e293b; background: rgba(15, 23, 42, 0.5);">
+      <div style="display: flex; border-bottom: 1px solid var(--border); background: var(--surface2);">
         <button 
           (click)="activeTab = 'details'"
-          [style.border-bottom-color]="activeTab === 'details' ? '#3b82f6' : 'transparent'"
-          [style.color]="activeTab === 'details' ? '#60a5fa' : '#94a3b8'"
+          [style.border-bottom-color]="activeTab === 'details' ? 'var(--accent)' : 'transparent'"
+          [style.color]="activeTab === 'details' ? 'var(--accent)' : 'var(--muted)'"
           style="flex: 1; padding: 12px 16px; border: none; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px;"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
@@ -366,8 +366,8 @@
 
         <button 
           (click)="activeTab = 'casestudy'"
-          [style.border-bottom-color]="activeTab === 'casestudy' ? '#3b82f6' : 'transparent'"
-          [style.color]="activeTab === 'casestudy' ? '#60a5fa' : '#94a3b8'"
+          [style.border-bottom-color]="activeTab === 'casestudy' ? 'var(--accent)' : 'transparent'"
+          [style.color]="activeTab === 'casestudy' ? 'var(--accent)' : 'var(--muted)'"
           style="flex: 1; padding: 12px 16px; border: none; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px;"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -385,27 +385,27 @@
           <!-- Title & Slug -->
           <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;">
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">
-                Project Title <span style="color: #f87171;">*</span>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">
+                Project Title <span style="color: var(--danger);">*</span>
               </label>
               <input 
                 type="text" 
                 [(ngModel)]="formTitle" 
                 (ngModelChange)="onTitleChange()"
                 placeholder="e.g. TSL Hub Law Firm Platform"
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
             </div>
 
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">
-                URL Slug <span style="color: #f87171;">*</span>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">
+                URL Slug <span style="color: var(--danger);">*</span>
               </label>
               <input 
                 type="text" 
                 [(ngModel)]="formSlug" 
                 placeholder="e.g. tslhub"
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #60a5fa; font-family: monospace; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-family: monospace; font-size: 13px;"
               />
             </div>
           </div>
@@ -413,22 +413,22 @@
           <!-- Client & Timeframe -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Client Name</label>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Client Name</label>
               <input 
                 type="text" 
                 [(ngModel)]="formClientName" 
                 placeholder="e.g. TSL Legal Practitioners"
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
             </div>
 
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Timeframe</label>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Timeframe</label>
               <input 
                 type="text" 
                 [(ngModel)]="formTimeframe" 
                 placeholder="e.g. 2023 — 2024"
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
             </div>
           </div>
@@ -436,14 +436,14 @@
           <!-- Category Badge Text -->
           <div>
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-              <label style="font-size: 12px; font-weight: 600; color: #cbd5e1;">Category Badge Text / Project Type</label>
-              <span style="font-size: 11px; color: #64748b;">Type custom or click suggestion</span>
+              <label style="font-size: 12px; font-weight: 600; color: var(--text2);">Category Badge Text / Project Type</label>
+              <span style="font-size: 11px; color: var(--muted);">Type custom or click suggestion</span>
             </div>
             <input 
               type="text" 
               [(ngModel)]="formCategoryBadgeText" 
               placeholder="e.g. Legal Tech • Fullstack"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; margin-bottom: 6px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px; margin-bottom: 6px;"
             />
             <!-- Quick Suggestions -->
             <div style="display: flex; flex-wrap: wrap; gap: 5px;">
@@ -451,7 +451,7 @@
                 *ngFor="let sug of ['Fullstack • SaaS', 'Cloud & DevOps', 'Fintech • APIs', 'Legal Tech • Platform', 'AI & Machine Learning', 'Mobile & Web']"
                 type="button"
                 (click)="formCategoryBadgeText = sug"
-                style="background: rgba(30, 41, 59, 0.6); border: 1px solid #334155; color: #94a3b8; font-size: 10.5px; font-weight: 500; padding: 2px 8px; border-radius: 4px; cursor: pointer; transition: all 0.15s;"
+                style="background: var(--surface2); border: 1px solid var(--border); color: var(--text2); font-size: 10.5px; font-weight: 500; padding: 2px 8px; border-radius: 4px; cursor: pointer; transition: all 0.15s;"
               >
                 {{ sug }}
               </button>
@@ -461,30 +461,30 @@
           <!-- Categories Checkboxes & Inline Management -->
           <div>
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-              <label style="font-size: 12px; font-weight: 600; color: #cbd5e1; margin: 0;">Assigned Categories</label>
+              <label style="font-size: 12px; font-weight: 600; color: var(--text2); margin: 0;">Assigned Categories</label>
               <button 
                 type="button" 
                 (click)="isAddingCategory = !isAddingCategory"
-                style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: #60a5fa; background: transparent; border: none; cursor: pointer; padding: 2px 6px; border-radius: 4px;"
+                style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--text); background: transparent; border: none; cursor: pointer; padding: 2px 6px; border-radius: 4px;"
               >
                 <span>{{ isAddingCategory ? 'Cancel' : '+ Add New Category' }}</span>
               </button>
             </div>
 
             <!-- Inline Add Category Input Form -->
-            <div *ngIf="isAddingCategory" style="display: flex; gap: 8px; margin-bottom: 12px; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; align-items: center;">
+            <div *ngIf="isAddingCategory" style="display: flex; gap: 8px; margin-bottom: 12px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; align-items: center;">
               <input 
                 type="text" 
                 [(ngModel)]="newCategoryLabel" 
                 placeholder="Category name (e.g. DevOps & Cloud)..."
                 (keyup.enter)="saveNewCategory()"
-                style="flex: 1; padding: 7px 10px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 12px;"
+                style="flex: 1; padding: 7px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 12px;"
               />
               <button 
                 type="button" 
                 (click)="saveNewCategory()"
                 [disabled]="!newCategoryLabel.trim() || isSavingCategory"
-                style="padding: 7px 14px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;"
+                style="padding: 7px 14px; background: var(--btn-primary-bg); color: var(--btn-primary-ink); border: 1px solid var(--btn-primary-bg); border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;"
               >
                 {{ isSavingCategory ? 'Saving...' : 'Add' }}
               </button>
@@ -495,13 +495,13 @@
               <div 
                 *ngFor="let cat of categories"
                 style="display: inline-flex; align-items: center; border-radius: 8px; overflow: hidden; border: 1px solid; transition: all 0.15s;"
-                [style.border-color]="isCategorySelected(cat.id) ? '#3b82f6' : '#334155'"
-                [style.background]="isCategorySelected(cat.id) ? '#2563eb' : 'rgba(30, 41, 59, 0.8)'"
+                [style.border-color]="isCategorySelected(cat.id) ? 'var(--btn-primary-bg)' : 'var(--border)'"
+                [style.background]="isCategorySelected(cat.id) ? 'var(--btn-primary-bg)' : 'var(--surface2)'"
               >
                 <button 
                   type="button"
                   (click)="toggleCategory(cat.id)"
-                  [style.color]="isCategorySelected(cat.id) ? '#fff' : '#94a3b8'"
+                  [style.color]="isCategorySelected(cat.id) ? 'var(--btn-primary-ink)' : 'var(--text2)'"
                   style="background: transparent; border: none; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"
                 >
                   <span *ngIf="isCategorySelected(cat.id)">✓</span>
@@ -512,9 +512,11 @@
                   type="button"
                   (click)="deleteCategory(cat, $event)"
                   title="Delete category {{ cat.label }}"
-                  style="background: rgba(0,0,0,0.25); border: none; border-left: 1px solid rgba(255,255,255,0.15); color: #fca5a5; padding: 6px 8px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1;"
-                  onmouseenter="this.style.background='rgba(239, 68, 68, 0.4)'"
-                  onmouseleave="this.style.background='rgba(0,0,0,0.25)'"
+                  [style.color]="isCategorySelected(cat.id) ? 'var(--btn-primary-ink)' : 'var(--danger)'"
+                  [style.border-left-color]="isCategorySelected(cat.id) ? 'rgba(128, 128, 128, 0.3)' : 'var(--border)'"
+                  style="background: transparent; border: none; border-left: 1px solid; padding: 6px 8px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; opacity: 0.78;"
+                  onmouseenter="this.style.opacity='1'; this.style.background='var(--danger-soft)'"
+                  onmouseleave="this.style.opacity='0.78'; this.style.background='transparent'"
                 >
                   ✕
                 </button>
@@ -524,33 +526,33 @@
 
           <!-- Short Description -->
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Short Description</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Short Description</label>
             <textarea 
               rows="3"
               [(ngModel)]="formShortDescription" 
               placeholder="Brief summary of the project shown on the card..."
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; resize: vertical;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px; resize: vertical;"
             ></textarea>
           </div>
 
           <!-- Image URL & File Upload -->
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Project Thumbnail / Image</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Project Thumbnail / Image</label>
             <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
               <input 
                 type="text" 
                 [(ngModel)]="formImageUrl" 
                 placeholder="assets/img/work/... or https://..."
-                style="flex: 1; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="flex: 1; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
-              <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: rgba(30, 41, 59, 0.9); border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;">
+              <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text2); font-size: 12px; font-weight: 600; cursor: pointer;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 <span>{{ isUploading ? 'Uploading...' : 'Upload File' }}</span>
                 <input type="file" accept="image/*" (change)="onImageFileSelected($event, 'project')" style="display: none;" [disabled]="isUploading" />
               </label>
             </div>
             <!-- Image preview -->
-            <div *ngIf="formImageUrl" style="width: 120px; height: 70px; border-radius: 6px; overflow: hidden; border: 1px solid #334155; background: #0b1120;">
+            <div *ngIf="formImageUrl" style="width: 120px; height: 70px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); background: var(--surface);">
               <img [src]="formImageUrl" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview" />
             </div>
           </div>
@@ -558,63 +560,63 @@
           <!-- URLs: Live & GitHub -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Live Demo URL</label>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Live Demo URL</label>
               <input 
                 type="text" 
                 [(ngModel)]="formLiveUrl" 
                 placeholder="https://example.com"
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
             </div>
 
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">GitHub Repository URL</label>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">GitHub Repository URL</label>
               <input 
                 type="text" 
                 [(ngModel)]="formGithubUrl" 
                 placeholder="https://github.com/..."
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
             </div>
           </div>
 
           <!-- Tags input -->
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 4px;">Technologies & Tags</label>
-            <span style="display: block; font-size: 11px; color: #64748b; margin-bottom: 6px;">Separate tags with commas (e.g. Angular, .NET 10, PostgreSQL, Docker)</span>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 4px;">Technologies & Tags</label>
+            <span style="display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px;">Separate tags with commas (e.g. Angular, .NET 10, PostgreSQL, Docker)</span>
             <input 
               type="text" 
               [(ngModel)]="formTagsInput" 
               placeholder="Angular, .NET 10, PostgreSQL"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             />
           </div>
 
           <!-- Sort Order, Published, Case Study Toggles -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 14px; background: rgba(15, 23, 42, 0.6); border: 1px solid #1e293b; border-radius: 12px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;">
             <div>
-              <label style="display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 4px;">Sort Order</label>
+              <label style="display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px;">Sort Order</label>
               <input 
                 type="number" 
                 [(ngModel)]="formSortOrder" 
-                style="width: 100%; padding: 6px 10px; background: #090d16; border: 1px solid #334155; border-radius: 6px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 6px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 6px; color: var(--input-text); font-size: 13px;"
               />
-              <span style="display: block; font-size: 10px; color: #64748b; margin-top: 4px; line-height: 1.3;">1 = Top. New items shift others down; edits swap places.</span>
+              <span style="display: block; font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.3;">1 = Top. New items shift others down; edits swap places.</span>
             </div>
 
             <div style="display: flex; flex-direction: column; justify-content: center;">
-              <label style="font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 6px;">Publish Status</label>
+              <label style="font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">Publish Status</label>
               <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                <input type="checkbox" [(ngModel)]="formIsPublished" style="width: 16px; height: 16px; accent-color: #2563eb;" />
-                <span style="font-size: 12px; font-weight: 600; color: #fff;">{{ formIsPublished ? 'Published' : 'Draft' }}</span>
+                <input type="checkbox" [(ngModel)]="formIsPublished" style="width: 16px; height: 16px; accent-color: var(--accent);" />
+                <span style="font-size: 12px; font-weight: 600; color: var(--text);">{{ formIsPublished ? 'Published' : 'Draft' }}</span>
               </label>
             </div>
 
             <div style="display: flex; flex-direction: column; justify-content: center;">
-              <label style="font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 6px;">Case Study</label>
+              <label style="font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">Case Study</label>
               <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                <input type="checkbox" [(ngModel)]="formHasCaseStudy" style="width: 16px; height: 16px; accent-color: #6366f1;" />
-                <span style="font-size: 12px; font-weight: 600; color: #fff;">Enable Case Study</span>
+                <input type="checkbox" [(ngModel)]="formHasCaseStudy" style="width: 16px; height: 16px; accent-color: var(--accent);" />
+                <span style="font-size: 12px; font-weight: 600; color: var(--text);">Enable Case Study</span>
               </label>
             </div>
           </div>
@@ -625,7 +627,7 @@
           
           <div *ngIf="!formHasCaseStudy" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 12px;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div style="font-size: 12.5px; color: #fbbf24;">
+            <div style="font-size: 12.5px; color: var(--warn);">
               Case Study is currently unchecked on the Project Details tab. Check the box below to activate the public case study page for this project.
             </div>
             <button 
@@ -639,49 +641,49 @@
 
           <!-- Case Study Headline -->
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Case Study Headline</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Case Study Headline</label>
             <input 
               type="text" 
               [(ngModel)]="csTitle" 
               placeholder="e.g. TSL Hub Law Firm Platform"
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
             />
           </div>
 
           <!-- Category Label & Year -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Category Subtitle</label>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Category Subtitle</label>
               <input 
                 type="text" 
                 [(ngModel)]="csCategoryLabel" 
                 placeholder="e.g. Fullstack / Legal Tech"
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
             </div>
 
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Year</label>
+              <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Year</label>
               <input 
                 type="text" 
                 [(ngModel)]="csYear" 
                 placeholder="e.g. 2023 — 2024"
-                style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
             </div>
           </div>
 
           <!-- Hero Image -->
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Hero Banner Image</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Hero Banner Image</label>
             <div style="display: flex; gap: 10px; align-items: center;">
               <input 
                 type="text" 
                 [(ngModel)]="csHeroImageUrl" 
                 placeholder="assets/img/work/... or https://..."
-                style="flex: 1; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px;"
+                style="flex: 1; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px;"
               />
-              <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: rgba(30, 41, 59, 0.9); border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;">
+              <label style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text2); font-size: 12px; font-weight: 600; cursor: pointer;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 <span>Upload</span>
                 <input type="file" accept="image/*" (change)="onImageFileSelected($event, 'casestudy')" style="display: none;" [disabled]="isUploading" />
@@ -691,35 +693,35 @@
 
           <!-- Case Study Summary -->
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Case Study Overview & Summary</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Case Study Overview & Summary</label>
             <textarea 
               rows="4"
               [(ngModel)]="csSummary" 
               placeholder="In-depth explanation of the challenge, engineering strategy, and final outcome..."
-              style="width: 100%; padding: 9px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; resize: vertical;"
+              style="width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 13px; resize: vertical;"
             ></textarea>
           </div>
 
           <!-- Architectural Highlights Bullet Points -->
           <div>
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-              <label style="font-size: 12px; font-weight: 600; color: #cbd5e1;">Key Architectural Highlights</label>
-              <span style="font-size: 11px; color: #64748b;">{{ csHighlights.length }} highlights added</span>
+              <label style="font-size: 12px; font-weight: 600; color: var(--text2);">Key Architectural Highlights</label>
+              <span style="font-size: 11px; color: var(--muted);">{{ csHighlights.length }} highlights added</span>
             </div>
 
             <!-- List of highlights -->
             <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
               <div *ngFor="let h of csHighlights; let i = index" 
-                   style="display: flex; align-items: center; gap: 10px; background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 8px 12px;">
-                <span style="width: 20px; height: 20px; border-radius: 50%; background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                   style="display: flex; align-items: center; gap: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;">
+                <span style="width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   {{ i + 1 }}
                 </span>
-                <span style="flex: 1; font-size: 12.5px; color: #e2e8f0;">{{ h }}</span>
+                <span style="flex: 1; font-size: 12.5px; color: var(--text2);">{{ h }}</span>
                 <button 
                   type="button" 
                   (click)="removeHighlight(i)" 
                   title="Remove highlight"
-                  style="border: none; background: transparent; color: #f87171; cursor: pointer; padding: 4px;"
+                  style="border: none; background: transparent; color: var(--danger); cursor: pointer; padding: 4px;"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
@@ -733,12 +735,12 @@
                 [(ngModel)]="newHighlightInput" 
                 (keyup.enter)="addHighlight()"
                 placeholder="Add an architectural highlight or technical achievement..."
-                style="flex: 1; padding: 8px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 12.5px;"
+                style="flex: 1; padding: 8px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 12.5px;"
               />
               <button 
                 type="button" 
                 (click)="addHighlight()"
-                style="padding: 8px 14px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;"
+                style="padding: 8px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;"
               >
                 + Add
               </button>
@@ -747,17 +749,17 @@
 
           <!-- Technologies Chips -->
           <div>
-            <label style="display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">Technologies & Tools</label>
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px;">Technologies & Tools</label>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
               <span 
                 *ngFor="let tech of csTechnologies; let idx = index"
-                style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); color: #a5b4fc; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px;"
+                style="background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px;"
               >
                 {{ tech }}
                 <button 
                   type="button" 
                   (click)="removeTech(idx)"
-                  style="border: none; background: transparent; color: #a5b4fc; cursor: pointer; padding: 0; display: flex; align-items: center;"
+                  style="border: none; background: transparent; color: var(--muted); cursor: pointer; padding: 0; display: flex; align-items: center;"
                 >
                   ×
                 </button>
@@ -771,12 +773,12 @@
                 [(ngModel)]="newTechInput" 
                 (keyup.enter)="addTech()"
                 placeholder="Add technology (e.g. Modern CSS3, Redis)..."
-                style="flex: 1; padding: 8px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 12.5px;"
+                style="flex: 1; padding: 8px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); font-size: 12.5px;"
               />
               <button 
                 type="button" 
                 (click)="addTech()"
-                style="padding: 8px 14px; background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;"
+                style="padding: 8px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;"
               >
                 + Add Tech
               </button>
@@ -788,7 +790,7 @@
       </div>
 
       <!-- Drawer Footer -->
-      <div style="padding: 16px 24px; border-top: 1px solid #1e293b; background: #090d16; display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
+      <div style="padding: 16px 24px; border-top: 1px solid var(--border); background: var(--surface2); display: flex; align-items: center; justify-content: flex-end; gap: 12px;">
         <button 
           (click)="closeEditor()"
           class="btn-secondary"
@@ -799,9 +801,9 @@
         <button 
           (click)="saveProject()"
           [disabled]="isSaving"
-          style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 24px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #3b82f6); border: none; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);"
+          style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 24px; border-radius: 10px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-bg); color: var(--btn-primary-ink); font-size: 13px; font-weight: 700; cursor: pointer;"
         >
-          <div *ngIf="isSaving" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <div *ngIf="isSaving" style="width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--text); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
           <span>{{ isSaving ? 'Saving Changes...' : (isEditing ? 'Save Changes' : 'Create Project') }}</span>
         </button>
       </div>
@@ -813,14 +815,14 @@
   <div *ngIf="isDeleteModalOpen" 
        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); z-index: 110; display: flex; align-items: center; justify-content: center; padding: 20px;">
     
-    <div style="width: 100%; max-width: 440px; background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
-      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.15); color: #f87171; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+    <div style="width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); animation: scaleUp 0.15s ease-out;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.15); color: var(--danger); display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </div>
 
-      <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;">Delete Project</h3>
-      <p style="font-size: 13.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px;">
-        Are you sure you want to delete <strong style="color: #fff;">{{ projectToDelete?.title }}</strong>? This action cannot be undone and will also remove its associated case study.
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px;">Delete Project</h3>
+      <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px;">
+        Are you sure you want to delete <strong style="color: var(--text);">{{ projectToDelete?.title }}</strong>? This action cannot be undone and will also remove its associated case study.
       </p>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
@@ -836,7 +838,7 @@
           [disabled]="isDeleting"
           style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; background: #dc2626; border: none; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;"
         >
-          <div *ngIf="isDeleting" style="width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <div *ngIf="isDeleting" style="width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--text); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
           <span>{{ isDeleting ? 'Deleting...' : 'Delete Permanently' }}</span>
         </button>
       </div>
