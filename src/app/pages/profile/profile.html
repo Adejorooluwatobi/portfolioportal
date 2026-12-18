@@ -1,24 +1,18 @@
 <div class="page-container">
   <!-- Page Header -->
-  <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
     <div>
-      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-        <h1 style="font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.02em;">Profile & Bio</h1>
-        <span style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px;">
-          Public Identity
-        </span>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap;">
+        <h1 style="font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.025em;">Profile &amp; Bio</h1>
+        <span class="status-pill">Public Identity</span>
       </div>
-      <p style="font-size: 13.5px; color: #94a3b8;">Manage your personal identity, engineering philosophy, hero section call-to-actions, and social links.</p>
+      <p style="font-size: 13px; color: var(--muted);">Manage your personal identity, engineering philosophy, hero copy, capabilities, and social channels.</p>
     </div>
 
     <!-- Actions -->
-    <div style="display: flex; align-items: center; gap: 10px;">
-      <button 
-        (click)="loadData()" 
-        title="Sync live data"
-        class="btn-secondary"
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button (click)="loadData()" title="Sync live data" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
         </svg>
         <span>Sync Live Data</span>
@@ -26,62 +20,37 @@
     </div>
   </div>
 
-  <!-- Segmented Tab Navigation -->
-  <div class="admin-tabs-nav" style="background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b; border-radius: 16px; padding: 6px; margin-bottom: 24px; display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;">
-    <button 
-      (click)="activeTab = 'details'"
-      [style.background]="activeTab === 'details' ? '#2563eb' : 'transparent'"
-      [style.color]="activeTab === 'details' ? '#fff' : '#94a3b8'"
-      style="flex-shrink: 0; padding: 10px 16px; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>1. Personal & Contact Details</span>
+  <!-- Monochrome Segmented Tab Navigation -->
+  <div class="segmented-track" style="display: flex; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 20px; padding: 4px; gap: 4px;">
+    <button type="button" (click)="activeTab = 'details'" class="segmented-btn" [class.active]="activeTab === 'details'" style="padding: 8px 14px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>1. Personal &amp; Contact</span>
     </button>
 
-    <button 
-      (click)="activeTab = 'hero'"
-      [style.background]="activeTab === 'hero' ? '#2563eb' : 'transparent'"
-      [style.color]="activeTab === 'hero' ? '#fff' : '#94a3b8'"
-      style="flex-shrink: 0; padding: 10px 16px; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-      <span>2. Hero Section & Bio Narrative</span>
+    <button type="button" (click)="activeTab = 'hero'" class="segmented-btn" [class.active]="activeTab === 'hero'" style="padding: 8px 14px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>2. Hero &amp; Bio Narrative</span>
     </button>
 
-    <button 
-      (click)="activeTab = 'socials'"
-      [style.background]="activeTab === 'socials' ? '#2563eb' : 'transparent'"
-      [style.color]="activeTab === 'socials' ? '#fff' : '#94a3b8'"
-      style="flex-shrink: 0; padding: 10px 16px; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    <button type="button" (click)="activeTab = 'socials'" class="segmented-btn" [class.active]="activeTab === 'socials'" style="padding: 8px 14px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
       <span>3. Social Channels ({{ socials.length }})</span>
     </button>
 
-    <button 
-      (click)="activeTab = 'disciplines'"
-      [style.background]="activeTab === 'disciplines' ? '#2563eb' : 'transparent'"
-      [style.color]="activeTab === 'disciplines' ? '#fff' : '#94a3b8'"
-      style="flex-shrink: 0; padding: 10px 16px; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    <button type="button" (click)="activeTab = 'disciplines'" class="segmented-btn" [class.active]="activeTab === 'disciplines'" style="padding: 8px 14px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       <span>4. What I Do ({{ disciplines.length }})</span>
     </button>
 
-    <button 
-      (click)="activeTab = 'philosophies'"
-      [style.background]="activeTab === 'philosophies' ? '#2563eb' : 'transparent'"
-      [style.color]="activeTab === 'philosophies' ? '#fff' : '#94a3b8'"
-      style="flex-shrink: 0; padding: 10px 16px; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+    <button type="button" (click)="activeTab = 'philosophies'" class="segmented-btn" [class.active]="activeTab === 'philosophies'" style="padding: 8px 14px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
       <span>5. Engineering Philosophy ({{ philosophies.length }})</span>
     </button>
   </div>
 
   <!-- Loading State -->
   <div *ngIf="isLoading" style="display: flex; justify-content: center; align-items: center; padding: 80px 0;">
-    <div style="width: 44px; height: 44px; border: 3px solid rgba(59, 130, 246, 0.2); border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+    <div style="width: 34px; height: 34px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite;"></div>
   </div>
 
   <!-- ================= TAB 1: PERSONAL & CONTACT DETAILS ================= -->
